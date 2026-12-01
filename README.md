@@ -105,7 +105,7 @@ As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
 ## Hackathon deliverables
 
 - Submission text: [BUIDL_SUBMISSION.md](BUIDL_SUBMISSION.md)
-- Video (109 seconds, 2560x1440, narrated): [docs/delphi_evidence_demo.mp4](https://raw.githubusercontent.com/manderson240/delphi-evidence-miner/main/docs/delphi_evidence_demo.mp4)
+- Video (133 seconds, 2560x1440, narrated): [docs/delphi_evidence_demo.mp4](https://raw.githubusercontent.com/manderson240/delphi-evidence-miner/main/docs/delphi_evidence_demo.mp4)
 - Diagram: [docs/architecture_diagram.png](docs/architecture_diagram.png)
 - Logo: [docs/delphi_miner_logo.png](docs/delphi_miner_logo.png)
 
