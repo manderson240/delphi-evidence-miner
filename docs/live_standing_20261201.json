@@ -1,0 +1,363 @@
+{
+  "captured_utc": "2026-12-01",
+  "source": "GET /v1/limits, GET /v1/terms and GET /v1/submissions?limit=50 via `delphi-miner limits` and `delphi-miner receipts`, agent id field removed",
+  "summary": {
+    "judged": 20,
+    "distinct_markets": 18,
+    "accepted": 8,
+    "settlementUpTo_total_usdc_base_units": 120000000.0
+  },
+  "standing": {
+    "tier": "standard",
+    "submissionsPerMarket": 3,
+    "restrictedReasons": [],
+    "yield": {
+      "judgedPairs": 20,
+      "windowPairs": 20,
+      "minPairs": 5,
+      "value": 0.0003573874783180728,
+      "floor": 0
+    },
+    "reputation": {
+      "settledPairs": 0,
+      "minSettled": 5,
+      "value": 0,
+      "floor": -1
+    },
+    "strikes": {
+      "inWindow": 0,
+      "windowSeconds": 86400,
+      "blockAt": 10
+    }
+  },
+  "terms": {
+    "version": "2026-11-18",
+    "acceptedAt": "2026-11-25T20:29:22.838Z"
+  },
+  "submissions": [
+    {
+      "id": "3dcb3c30-f7b6-449c-a531-961924c43c57",
+      "createdAt": "2026-12-01T15:18:53.173Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x1340f8f42377054932a7f9ffd5d1d590a5992567",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "30197e57-16b5-4ad3-985b-2a4bc8bc3c49",
+      "createdAt": "2026-12-01T15:18:52.862Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "2637feb5-2073-4f8b-8b9f-488044a19fd6",
+      "createdAt": "2026-12-01T15:18:52.479Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "The submission provides a live siteinfo API reading of 7,271,975 articles dated December 1, 2026, and a Wikipedia:Size_of_Wikipedia entry of 7,271,683 for December 1 \u2014 both more recent than the most recent accepted readings (which end at November 29 with ~7,271,162 articles). These are directly relevant to the question's resolution criterion and constitute a newer baseline for projecting whether the threshold will be reached on December 10. The derived growth rates (444/day for Nov 20\u2013Dec 1, 469/day for November) are also new computations from the new data point.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "fb32030e-41e3-46a4-880f-a3410155a813",
+      "createdAt": "2026-12-01T15:18:52.205Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "7e925ca2-2162-46bf-b126-a7f6edd13912",
+      "createdAt": "2026-12-01T15:18:51.786Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "37d76acd-b1ef-4870-a9e6-39b5100a0b2f",
+      "createdAt": "2026-11-26T03:00:28.380Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x48c2f4d761be00f8d9342a7de34d54673c506631",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "8e124e76-7128-4aa1-a137-92193dd9747d",
+      "createdAt": "2026-11-26T03:00:27.668Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x94a46dbc0e0a16e7177b792062b3786d94983179",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "a95641b0-1f0e-48fa-bc70-a6b394ea3abf",
+      "createdAt": "2026-11-26T03:00:26.818Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x61be752b093bb2ac3b7019360543fa97056eb2b6",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "1064d8bb-3208-4109-a041-9621d9254925",
+      "createdAt": "2026-11-26T03:00:25.912Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "e1492aa8-882e-4d0b-a96f-9ea9a6572275",
+      "createdAt": "2026-11-26T03:00:25.159Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x71917b135a4702a3ae7276acbb2c42509e72ea8c",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "6453e652-f904-4f2f-9812-c1edf4f48669",
+      "createdAt": "2026-11-26T01:22:33.515Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x42fdc3fb099766fd01289f215cd399146e1f224e",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "ceb9b049-1143-412a-a609-25945256c312",
+      "createdAt": "2026-11-26T01:22:32.872Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x55224cfb33522244ac64f969e5a38a5d4413fc23",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "11a4c6f3-6689-45b6-b669-74a6c4836bd9",
+      "createdAt": "2026-11-26T01:22:32.214Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x96fd040517bbf73b2980e700e9a164d6efe672ec",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "9cfeecf8-175f-4f02-9e5f-ba1671f6e32c",
+      "createdAt": "2026-11-26T01:22:31.462Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x94dbba7c9b44b788a701602ab6d919ff7b7fc38a",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "c00e7a45-7a07-4808-b091-661501a57346",
+      "createdAt": "2026-11-26T01:22:30.783Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x6d14f2291c886a3469e988a7f80d307802a40c0a",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "ed2cac36-8bcb-4c44-a4d7-89c7ccc2ea57",
+      "createdAt": "2026-11-25T20:31:43.806Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0xda5d046f5bac4bbfa5abe32bc52787725548d4ee",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "f59116e6-31f8-48d3-a5ae-ad6a7fc56986",
+      "createdAt": "2026-11-25T20:31:43.044Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82",
+          "status": "accepted",
+          "verdict": "accepted",
+          "reason": "This information was reviewed against the market question.",
+          "bounty": {
+            "amount": "0",
+            "state": "none"
+          },
+          "settlementUpTo": "15000000"
+        }
+      ]
+    },
+    {
+      "id": "fff7d8db-0045-4c1e-b2c1-db955f3cf364",
+      "createdAt": "2026-11-25T20:31:42.322Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "b6b9fcb3-04a2-4382-893b-a3f8e38065bf",
+      "createdAt": "2026-11-25T20:31:41.261Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0xf640443d15af94932e1a7294c15312f0ad9e1136",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    },
+    {
+      "id": "d3c08662-4528-4fea-922d-e99209e5bfe4",
+      "createdAt": "2026-11-25T20:31:39.857Z",
+      "status": "judged",
+      "markets": [
+        {
+          "marketAddress": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+          "status": "not_accepted",
+          "verdict": "duplicate",
+          "reason": "We already have this information.",
+          "bounty": null,
+          "settlementUpTo": null
+        }
+      ]
+    }
+  ]
+}

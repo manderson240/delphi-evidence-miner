@@ -83,7 +83,7 @@ On my desktop the verifier ran 20,000 times at about p50 0.012 ms and about p99 
 - Quote grounding proves a quote is on the page. It does not prove the page is true or that the quote supports the side. The log likelihood ratio comes from the model and is not calibrated.
 - The publication date is the one the model reads from the page text. I check it is stated and fresh, not that the page is honest about it.
 - The built in sample bundle is synthetic and exists to exercise the gates. Dry runs never count toward eligibility and cannot be submitted.
-- The live path is covered by mocked tests only. The tests make no real Delphi API call.
+- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261201.json`.
 - The synthesizer needs a reachable Ollama endpoint. Without one, use `submit` with a note you wrote.
 - Screenshots need a local `chrome-headless-shell`. Without one the fetcher skips them.
 
@@ -105,7 +105,7 @@ As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
 ## Hackathon deliverables
 
 - Submission text: [BUIDL_SUBMISSION.md](BUIDL_SUBMISSION.md)
-- Video (133 seconds, 2560x1440, narrated): [docs/delphi_evidence_demo.mp4](https://raw.githubusercontent.com/manderson240/delphi-evidence-miner/main/docs/delphi_evidence_demo.mp4)
+- Video (138 seconds, 2560x1440, narrated): [docs/delphi_evidence_demo.mp4](https://raw.githubusercontent.com/manderson240/delphi-evidence-miner/main/docs/delphi_evidence_demo.mp4)
 - Diagram: [docs/architecture_diagram.png](docs/architecture_diagram.png)
 - Logo: [docs/delphi_miner_logo.png](docs/delphi_miner_logo.png)
 

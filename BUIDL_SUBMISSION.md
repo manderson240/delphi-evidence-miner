@@ -70,7 +70,7 @@ uv run delphi-miner dry-run
 - Grounding proves a quote is on the page, not that the page is true.
 - The publication date and log likelihood ratio come from the model and are checked for presence and consistency, not for honesty.
 - The sample bundle is synthetic and cannot be submitted.
-- The live path is covered by mocked tests only.
+- The tests mock the Delphi API. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261201.json`.
 
 ### Future roadmap
 
