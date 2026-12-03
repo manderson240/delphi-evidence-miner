@@ -78,6 +78,16 @@ PYTHONPATH=src uv run python scripts/bench.py
 
 On my desktop the verifier ran 20,000 times at about p50 0.012 ms and about p99 0.018 ms. Numbers vary a little per run.
 
+## Live competition results (2026-12-01)
+
+As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
+
+- `20` judged submissions across `18` distinct markets (`8` accepted, `$120.00` total `settlementUpTo` ceiling at `$15.00` per accepted market, `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes).
+- The two entries accepted on 2026-12-01:
+  - `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` published `2026-11-30` on `nodejs.org/dist/index.json` and `nodejs.org/en/blog/release/v26.14.0`) -> `accepted` (`settlementUpTo: 15000000`)
+  - `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` articles via live `siteinfo` API paired with `+444/day` Nov 20-Dec 1 and `+469/day` Nov 1-Dec 1 growth on `Wikipedia:Size_of_Wikipedia` `rvsection=13`) -> `accepted` (`settlementUpTo: 15000000`)
+
+
 ## Limits
 
 - Quote grounding proves a quote is on the page. It does not prove the page is true or that the quote supports the side. The log likelihood ratio comes from the model and is not calibrated.
@@ -92,15 +102,6 @@ On my desktop the verifier ran 20,000 times at about p50 0.012 ms and about p99 
 - Rank open markets by prior uncertainty and fresh primary sources.
 - Turn the SQLite `feedback_log` into a report for the developer feedback bounty. The `feedback` command already posts one report at a time.
 - Rank candidate sources by recency and marginal information gain.
-
-## Live competition results (2026-12-01)
-
-As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
-
-- `20` judged submissions across `18` distinct markets (`8` accepted, `$120.00` total `settlementUpTo` ceiling at `$15.00` per accepted market, `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes).
-- Batch #4 (2026-12-01) accepted entries:
-  - `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` published `2026-11-30` on `nodejs.org/dist/index.json` and `nodejs.org/en/blog/release/v26.14.0`) -> `accepted` (`settlementUpTo: 15000000`)
-  - `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` articles via live `siteinfo` API paired with `+444/day` Nov 20-Dec 1 and `+469/day` Nov 1-Dec 1 growth on `Wikipedia:Size_of_Wikipedia` `rvsection=13`) -> `accepted` (`settlementUpTo: 15000000`)
 
 ## Hackathon deliverables
 

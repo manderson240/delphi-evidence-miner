@@ -65,6 +65,11 @@ uv run delphi-miner dry-run
 
 `uv run pytest -q` prints `22 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
 
+### Live results (2026-12-01)
+
+- Standings from `GET /v1/limits` and `GET /v1/submissions?limit=50`: `20` judged submissions across `18` distinct markets, `8` accepted (`$120.00` total `settlementUpTo` ceiling), `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes.
+- The two entries accepted on 2026-12-01: `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` released `2026-11-30`) and `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` live articles + `+444/day` / `+469/day` pace).
+
 ### Limits
 
 - Grounding proves a quote is on the page, not that the page is true.
@@ -77,8 +82,3 @@ uv run delphi-miner dry-run
 - Rank open markets by prior uncertainty and fresh primary sources.
 - Turn the local feedback log into a report for the developer feedback bounty.
 - Rank candidate sources by recency and marginal information gain.
-
-
-### Live Competition Update (2026-12-01, Batch #4)
-- Updated live standings (`GET /v1/limits` and `GET /v1/submissions?limit=50`): `20` judged submissions across `18` distinct markets, `8` accepted (`$120.00` total `settlementUpTo` ceiling), `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes.
-- Batch #4 accepted IDs on 2026-12-01: `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` released `2026-11-30`) and `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` live articles + `+444/day` / `+469/day` pace).
