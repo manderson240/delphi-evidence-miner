@@ -81,6 +81,7 @@ def cmd_status(store: StateStore) -> int:
                 "distinct_markets": el.distinct_markets,
                 "required_markets": MIN_REQUIRED_MARKETS,
                 "dry_run_submissions": el.dry_run_submissions,
+                "pending_submissions": el.pending_submissions,
                 "meets_minimum_thresholds": el.meets_minimum_thresholds,
             },
             indent=2,
@@ -112,7 +113,7 @@ def cmd_accept_terms(version: str | None) -> int:
 
 
 def cmd_markets(top: int) -> int:
-    client = DelphiClient()
+    client = DelphiClient(agent_model=os.getenv("OLLAMA_MODEL", "deepseek-v4-pro:cloud"))
     markets = client.list_markets()
     use_auth = _has_api_key()
     rows: list[dict[str, object]] = []
@@ -158,6 +159,7 @@ def cmd_submit(
     wait: bool,
     wait_timeout: float,
     allow_flip: bool,
+    model: str | None = None,
 ) -> int:
     if not _has_api_key():
         print("DELPHI_API_ACCESS_KEY is unset.", file=sys.stderr)
@@ -169,7 +171,8 @@ def cmd_submit(
         print(json.dumps({"submitted": False, "reason": reason, "market": market}, indent=2))
         return 1
 
-    client = DelphiClient()
+    # No model runs on this path, so the header says so unless --model names one.
+    client = DelphiClient(agent_harness="manual", agent_model=model or "none")
     entry_state = client.get_entry_state(market)
     if not entry_state.get("canSubmit"):
         print(json.dumps({"submitted": False, "reason": f"entry_state:{entry_state.get('reason')}", "entry_state": entry_state}, indent=2))
@@ -205,12 +208,14 @@ def cmd_submit(
     return 0
 
 
-def cmd_receipts(market: str | None) -> int:
+def cmd_receipts(store: StateStore, market: str | None) -> int:
     if not _has_api_key():
         print("DELPHI_API_ACCESS_KEY is unset.", file=sys.stderr)
         return 2
     client = DelphiClient()
-    print(json.dumps(client.list_submissions(market_id=market), indent=2))
+    items = client.list_submissions(market_id=market)
+    store.sync_receipts(items)
+    print(json.dumps(items, indent=2))
     return 0
 
 
@@ -302,7 +307,7 @@ def cmd_live(store: StateStore, market_id: str | None, urls: list[str], attachme
         )
         return 2
 
-    client = DelphiClient()
+    client = DelphiClient(agent_model=os.getenv("OLLAMA_MODEL", "deepseek-v4-pro:cloud"))
     markets = client.list_markets()
     if market_id:
         targets = [m for m in markets if str(m.get("address") or m.get("id")) == market_id]
@@ -372,7 +377,8 @@ def main(argv: Iterable[str] | None = None) -> int:
     sm.add_argument("--attachment", action="append", default=[], type=Path, dest="attachments")
     sm.add_argument("--wait", action="store_true", help="Poll GET /v1/submissions/{id} until judged")
     sm.add_argument("--wait-timeout", type=float, default=180.0)
-    sm.add_argument("--allow-flip", action="store_true")
+    sm.add_argument("--allow-flip", action="store_true", help="Allow the opposite side on a market already held (the two sides cancel)")
+    sm.add_argument("--model", default=None, help="Model name for X-Agent-Model. Default is none, since no model runs on this path")
 
     rc = sub.add_parser("receipts", help="Fetch recent submission receipts from /v1/submissions")
     rc.add_argument("--market", default=None)
@@ -402,11 +408,10 @@ def main(argv: Iterable[str] | None = None) -> int:
         return cmd_accept_terms(args.version)
     if args.command == "markets":
         return cmd_markets(args.top)
-    if args.command == "receipts":
-        return cmd_receipts(args.market)
-
     store = StateStore(args.db)
     try:
+        if args.command == "receipts":
+            return cmd_receipts(store, args.market)
         if args.command == "status":
             return cmd_status(store)
         if args.command == "submit":
@@ -420,6 +425,7 @@ def main(argv: Iterable[str] | None = None) -> int:
                 wait=args.wait,
                 wait_timeout=args.wait_timeout,
                 allow_flip=args.allow_flip,
+                model=args.model,
             )
         if args.command == "dry-run":
             return cmd_dry_run(store, args.market_file, args.use_model)

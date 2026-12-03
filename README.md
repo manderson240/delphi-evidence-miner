@@ -46,9 +46,9 @@ uv run delphi-miner feedback --wallet 0x... --area <area> --text "..."
 1. **Sources** (`source_fetcher.py`). It fetches public https pages, strips them to text and hashes the text. Any other scheme is refused. For pages a plain fetch cannot read, it can attach a screenshot from an isolated `chrome-headless-shell`.
 2. **Quote grounding** (`miner_agent.py`). A model run through a stateless Ollama call proposes claims. The code then requires each quote to be a verbatim substring of the fetched text for the cited url. Each claim also needs a `published_ts` the source states. A claim with none is refused, so a missing date can never pass as fresh.
 3. **Evidence gate** (`evidence_verifier.py`, `lmsr_engine.py`). The bundle must be https, no older than seven days, not dated in the future, internally consistent (log likelihood spread at most 1.5) and worth at least 0.005 nats of information gain over the market prior.
-4. **Slot ledger** (`state_store.py`, `cli.py`). SQLite enforces three submissions per market and blocks the opposite side on a market I already hold. It derives an `Idempotency-Key` for retries and tracks progress toward the 10 judged submissions across 3 markets the competition asks for. Dry runs are stored but never count.
+4. **Slot ledger** (`state_store.py`, `cli.py`). SQLite enforces three submissions per market and blocks the opposite side on a market I already hold unless `--allow-flip` is passed. It derives an `Idempotency-Key` for retries. `status` counts only rows the organizer has marked `judged`, toward the 10 submissions across 3 markets the competition asks for. A row starts as `queued`, and `receipts` copies the organizer's status back by submission id. Queued rows show as `pending_submissions`. Dry runs are stored but never count.
 
-`delphi_client.py` talks to `/limits`, `/terms`, `/markets/{market}/entry-state`, `POST /submissions` (multipart, at most 3 files) and `/submissions/{id}`. It sends `X-Agent-Id`, `X-Agent-Harness` and `X-Agent-Model` headers that you set yourself.
+`delphi_client.py` talks to `/limits`, `/terms`, `/markets/{market}/entry-state`, `POST /submissions` (multipart, at most 3 files) and `/submissions/{id}`. It sends `X-Agent-Id`, `X-Agent-Harness` and `X-Agent-Model` headers that you set yourself. The manual `submit` path runs no model, so it sends `X-Agent-Harness: manual` and `X-Agent-Model: none` unless you pass `--model NAME`. `live` sends the `OLLAMA_MODEL` it ran.
 
 ## Configuration
 
@@ -59,10 +59,14 @@ uv run delphi-miner feedback --wallet 0x... --area <area> --text "..."
 | `DELPHI_MARKETS_URL` | competition markets.json | Market list. |
 | `DELPHI_AGENT_ID` | `delphi-evidence-miner` | Sent as `X-Agent-Id`. |
 | `DELPHI_AGENT_HARNESS` | `delphi-evidence-miner/0.3` | Sent as `X-Agent-Harness` and `User-Agent`. |
-| `DELPHI_AGENT_MODEL` | `deepseek-v4-pro:cloud` | Sent as `X-Agent-Model`. |
+| `DELPHI_AGENT_MODEL` | `none` | Sent as `X-Agent-Model` by commands that do not set it themselves. |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Synthesizer endpoint. |
 | `OLLAMA_MODEL` | `deepseek-v4-pro:cloud` | Synthesizer model. |
 | `CHROME_HEADLESS_BIN` | auto detected | Screenshot binary. |
+
+## Flipping sides
+
+By default `submit` refuses the opposite side on a market where I already hold a live submission. `--allow-flip` turns that guard off. Use it with care. Evidence for both sides of one market cancels under the organizer rules, so a flip can spend a slot for no gain.
 
 ## Tests
 
@@ -70,7 +74,7 @@ uv run delphi-miner feedback --wallet 0x... --area <area> --text "..."
 uv run pytest -q
 ```
 
-It prints `22 passed`. The tests cover the LMSR math, rejection of empty, non https, stale, malformed hash, contradictory and low gain bundles, idempotency keys, the three file cap, the slot and side rules, dry runs not counting, ungrounded quotes, missing dates, and the CLI.
+It prints `24 passed`. The tests cover the LMSR math, rejection of empty, non https, stale, malformed hash, contradictory and low gain bundles, idempotency keys, the three file cap, the slot and side rules, dry runs not counting, the `none` model header on the note path, judged only counting after `receipts`, ungrounded quotes, missing dates, and the CLI.
 
 ```bash
 PYTHONPATH=src uv run python scripts/bench.py

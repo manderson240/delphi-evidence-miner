@@ -42,14 +42,14 @@ Mike Anderson
 
 ### Why I built this
 
-The [competition](https://dorahacks.io/hackathon/delphi-agent-competition2/detail) pays for real evidence and asks entrants not to write anything meant to trick the judge. It also gives each market a small number of slots. I wanted an agent that cannot waste a slot on a quote it made up, and that keeps the rules itself: one wallet, three submissions per market, no flipping sides.
+The [competition](https://dorahacks.io/hackathon/delphi-agent-competition2/detail) pays for real evidence and asks entrants not to write anything meant to trick the judge. It also gives each market a small number of slots. I wanted an agent that cannot waste a slot on a quote it made up, and that keeps the rules itself: one wallet, three submissions per market, and no flipping sides unless I pass an explicit `--allow-flip`, which I would only use knowing that evidence for both sides cancels.
 
 ### How it works
 
 1. `source_fetcher.py` fetches public https pages and hashes their text.
 2. `miner_agent.py` has a model propose claims, then requires every quote to be a verbatim substring of the cited page. A claim without a stated publication date is refused.
 3. `evidence_verifier.py` checks freshness (seven days), agreement between claims and at least 0.005 nats of information gain over the market prior.
-4. `state_store.py` keeps three submissions per market, blocks the opposite side, derives `Idempotency-Key` headers and tracks progress toward 10 judged submissions across 3 markets.
+4. `state_store.py` keeps three submissions per market, blocks the opposite side by default, derives `Idempotency-Key` headers and counts only organizer judged rows toward 10 submissions across 3 markets. `receipts` copies the judged status back into the ledger.
 
 The client targets the [Delphi Evidence API](https://delphi.fyi/v1) and has commands for terms, limits, entry state, submit, receipts and feedback.
 
@@ -63,7 +63,7 @@ uv run pytest -q
 uv run delphi-miner dry-run
 ```
 
-`uv run pytest -q` prints `22 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
+`uv run pytest -q` prints `24 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
 
 ### Live results (2026-12-01)
 

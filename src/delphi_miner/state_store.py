@@ -19,6 +19,7 @@ class EligibilityStatus:
     distinct_markets: int
     meets_minimum_thresholds: bool
     dry_run_submissions: int = 0
+    pending_submissions: int = 0
 
 
 class StateStore:
@@ -138,6 +139,21 @@ class StateStore:
         )
         self.conn.commit()
 
+    def sync_receipts(self, items: list[dict]) -> int:
+        """Copy the organizer's status for each known submission id into the ledger. Returns rows changed."""
+        changed = 0
+        for item in items:
+            sub_id, status = item.get("id"), item.get("status")
+            if not sub_id or not status:
+                continue
+            cur = self.conn.execute(
+                "UPDATE submissions SET status = ? WHERE submission_id = ? AND status != ?",
+                (str(status), str(sub_id), str(status)),
+            )
+            changed += cur.rowcount
+        self.conn.commit()
+        return changed
+
     def log_feedback(self, category: str, detail: str) -> None:
         self.conn.execute(
             "INSERT INTO feedback_log (category, detail, created_at) VALUES (?, ?, ?)",
@@ -147,7 +163,7 @@ class StateStore:
 
     def eligibility_status(self) -> EligibilityStatus:
         live_row = self.conn.execute(
-            "SELECT COUNT(*) AS total, COUNT(DISTINCT market_id) AS markets FROM submissions WHERE status != 'dry_run'"
+            "SELECT COUNT(*) AS total, COUNT(DISTINCT market_id) AS markets FROM submissions WHERE status = 'judged'"
         ).fetchone()
         dry_row = self.conn.execute(
             "SELECT COUNT(*) AS dry_cnt FROM submissions WHERE status = 'dry_run'"
@@ -155,9 +171,13 @@ class StateStore:
         total = int(live_row["total"]) if live_row else 0
         markets = int(live_row["markets"]) if live_row else 0
         dry_cnt = int(dry_row["dry_cnt"]) if dry_row else 0
+        pend_row = self.conn.execute(
+            "SELECT COUNT(*) AS cnt FROM submissions WHERE status NOT IN ('judged', 'dry_run')"
+        ).fetchone()
         return EligibilityStatus(
             total_submissions=total,
             distinct_markets=markets,
             meets_minimum_thresholds=(total >= MIN_REQUIRED_JUDGED and markets >= MIN_REQUIRED_MARKETS),
             dry_run_submissions=dry_cnt,
+            pending_submissions=int(pend_row["cnt"]) if pend_row else 0,
         )

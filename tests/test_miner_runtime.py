@@ -173,8 +173,9 @@ def test_state_store_enforces_three_slots_and_blocks_opposing_side(tmp_path: Pat
         assert "opposing_side_blocked" in reason_opp
 
         status = store.eligibility_status()
-        assert status.total_submissions == 4
-        assert status.distinct_markets == 2
+        assert status.total_submissions == 0
+        assert status.pending_submissions == 4
+        assert status.distinct_markets == 0
         assert status.meets_minimum_thresholds is False
     finally:
         store.close()
@@ -353,3 +354,54 @@ def test_cli_prints_one_line_refusal_and_exits_nonzero(tmp_path: Path, capsys: p
     assert err.startswith("Refused to submit: ")
     assert len(err.strip().splitlines()) == 1
     assert "Traceback" not in err
+
+
+def test_note_path_header_says_no_model_ran_by_default(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    for var in ("DELPHI_AGENT_MODEL", "DELPHI_AGENT_HARNESS"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("DELPHI_API_ACCESS_KEY", "test-key")
+    seen: list[dict[str, str]] = []
+
+    def fake_request(self: DelphiClient, method: str, path: str, **kw: Any) -> Any:
+        seen.append(self._base_headers())
+        return {"canSubmit": True, "id": "sub-1", "status": "queued"}
+
+    monkeypatch.setattr(DelphiClient, "_api_request_json", fake_request)
+    args = ["--db", str(tmp_path / "n.db"), "submit", "--market", "0xmkt", "--note", "As of 2026-12-01, X."]
+    assert cli_main(args) == 0
+    assert seen and all(h["X-Agent-Model"] == "none" for h in seen)
+    assert all(h["X-Agent-Harness"] == "manual" for h in seen)
+
+    seen.clear()
+    assert cli_main(["--db", str(tmp_path / "m.db"), *args[2:], "--model", "qwen-test"]) == 0
+    assert all(h["X-Agent-Model"] == "qwen-test" for h in seen)
+
+
+def test_status_counts_only_judged_rows_and_receipts_write_back(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("DELPHI_API_ACCESS_KEY", "test-key")
+    db = tmp_path / "r.db"
+    store = StateStore(db)
+    for i in range(2):
+        store.record_submission(
+            idempotency_key=f"k{i}", market_id=f"m{i}", side="YES", status="queued",
+            submission_id=f"sub-{i}", kl_gain_nats=0.0, posterior_prob=0.5, receipt_sha256="c" * 64,
+        )
+    assert store.eligibility_status().total_submissions == 0
+    store.close()
+
+    receipt = [{"id": "sub-0", "status": "judged", "markets": [{"marketAddress": "m0", "status": "accepted"}]}]
+    monkeypatch.setattr(DelphiClient, "list_submissions", lambda self, market_id=None, **kw: receipt)
+    assert cli_main(["--db", str(db), "receipts"]) == 0
+
+    store = StateStore(db)
+    try:
+        el = store.eligibility_status()
+        assert el.total_submissions == 1
+        assert el.pending_submissions == 1
+        assert el.distinct_markets == 1
+    finally:
+        store.close()

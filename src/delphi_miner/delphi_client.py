@@ -113,7 +113,7 @@ class DelphiClient:
             self.api_key = os.getenv("DELPHI_API_ACCESS_KEY") or os.getenv("DELPHI_API_KEY", "")
         self.agent_id = agent_id or os.getenv("DELPHI_AGENT_ID", "delphi-evidence-miner")
         self.agent_harness = agent_harness or os.getenv("DELPHI_AGENT_HARNESS", "delphi-evidence-miner/0.3")
-        self.agent_model = agent_model or os.getenv("DELPHI_AGENT_MODEL", "deepseek-v4-pro:cloud")
+        self.agent_model = agent_model or os.getenv("DELPHI_AGENT_MODEL", "none")
         self.timeout_seconds = timeout_seconds
 
     def _base_headers(self, *, idempotency_key: str | None = None) -> dict[str, str]:
