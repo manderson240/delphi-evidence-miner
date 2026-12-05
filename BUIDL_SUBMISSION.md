@@ -42,7 +42,7 @@ Mike Anderson
 
 ### Why I built this
 
-The [competition](https://dorahacks.io/hackathon/delphi-agent-competition2/detail) pays for real evidence and asks entrants not to write anything meant to trick the judge. It also gives each market a small number of slots. I wanted an agent that cannot waste a slot on a quote it made up, and that keeps the rules itself: one wallet, three submissions per market, and no flipping sides unless I pass an explicit `--allow-flip`, which I would only use knowing that evidence for both sides cancels.
+The [competition](https://dorahacks.io/hackathon/delphi-agent-competition2/detail) pays for real evidence and asks entrants not to write anything meant to trick the judge. It also gives each market a small number of slots. I wanted an agent that cannot waste a slot on a quote it made up, and that keeps the rules itself: one wallet, three submissions per market, and no flipping sides unless I pass an explicit `--allow-flip`, which I would only use knowing that evidence for both sides cancels. This entry uses a single wallet, the one on this submission, and I do not coordinate submissions with any other entrant.
 
 ### How it works
 
@@ -69,6 +69,7 @@ uv run delphi-miner dry-run
 
 - Standings from `GET /v1/limits` and `GET /v1/submissions?limit=50`: `20` judged submissions across `18` distinct markets, `8` accepted (`$120.00` total `settlementUpTo` ceiling), `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes.
 - The two entries accepted on 2026-12-01: `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` released `2026-11-30`) and `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` live articles + `+444/day` / `+469/day` pace).
+- The other `12` were judged `not_accepted` with verdict `duplicate` and the reason "We already have this information.", so `8` of `20` were accepted (40%). The agent checks `entry-state` before it spends a slot, but it cannot see what the judge already holds, so a correct and well sourced claim can still come back as a duplicate.
 
 ### Limits
 

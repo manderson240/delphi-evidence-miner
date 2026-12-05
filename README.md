@@ -59,7 +59,7 @@ uv run delphi-miner feedback --wallet 0x... --area <area> --text "..."
 | `DELPHI_MARKETS_URL` | competition markets.json | Market list. |
 | `DELPHI_AGENT_ID` | `delphi-evidence-miner` | Sent as `X-Agent-Id`. |
 | `DELPHI_AGENT_HARNESS` | `delphi-evidence-miner/0.3` | Sent as `X-Agent-Harness` and `User-Agent`. |
-| `DELPHI_AGENT_MODEL` | `none` | Sent as `X-Agent-Model` by commands that do not set it themselves. |
+| `DELPHI_AGENT_MODEL` | `none` (`.env.example` sets `deepseek-v4-pro:cloud`) | Sent as `X-Agent-Model` by commands that do not set it themselves. |
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Synthesizer endpoint. |
 | `OLLAMA_MODEL` | `deepseek-v4-pro:cloud` | Synthesizer model. |
 | `CHROME_HEADLESS_BIN` | auto detected | Screenshot binary. |
@@ -90,6 +90,7 @@ As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
 - The two entries accepted on 2026-12-01:
   - `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` published `2026-11-30` on `nodejs.org/dist/index.json` and `nodejs.org/en/blog/release/v26.14.0`) -> `accepted` (`settlementUpTo: 15000000`)
   - `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` articles via live `siteinfo` API paired with `+444/day` Nov 20-Dec 1 and `+469/day` Nov 1-Dec 1 growth on `Wikipedia:Size_of_Wikipedia` `rvsection=13`) -> `accepted` (`settlementUpTo: 15000000`)
+- The other `12` were judged `not_accepted` with verdict `duplicate` and the reason "We already have this information.", so `8` of `20` were accepted (40%). The agent checks `entry-state` before it spends a slot, but it cannot see what the judge already holds, so a correct and well sourced claim can still come back as a duplicate.
 
 
 ## Limits
