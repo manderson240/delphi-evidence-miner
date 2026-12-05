@@ -405,3 +405,30 @@ def test_status_counts_only_judged_rows_and_receipts_write_back(
         assert el.distinct_markets == 1
     finally:
         store.close()
+
+
+def test_grounded_submit_refuses_before_any_fetch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import runpy
+    import sys
+
+    def no_fetch(url: str, **_: Any) -> FetchedSource:
+        raise AssertionError("must refuse before fetching")
+
+    monkeypatch.setattr("delphi_miner.source_fetcher.fetch_public_source", no_fetch)
+    claim = {"source_url": "https://example.org/a", "exact_quote": "gauge 13.4 ft", "published_ts": "2026-12-05T00:00:00Z"}
+    for name, ev in {
+        "quote_not_in_note": {"market": "0xabc", "side": "YES", "prior": 0.5, "note": "no quote here", "claims": [claim]},
+        "too_many_items": {
+            "market": "0xabc",
+            "side": "YES",
+            "prior": 0.5,
+            "note": "gauge 13.4 ft",
+            "claims": [claim | {"source_url": f"https://example.org/{i}"} for i in range(3)],
+        },
+    }.items():
+        path = tmp_path / f"{name}.json"
+        path.write_text(json.dumps(ev), encoding="utf-8")
+        monkeypatch.setattr(sys, "argv", ["grounded_submit.py", str(path)])
+        with pytest.raises(SystemExit) as exc:
+            runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts" / "grounded_submit.py"), run_name="__main__")
+        assert exc.value.code == 1, name
