@@ -7,14 +7,15 @@ read on Dec 5, or from the receipt I committed on Dec 1 (`docs/live_standing_202
 Five earlier notes (User-Agent block, docs 404s, Bearer vs x-api-key, the silent tier drop, the OpenAPI
 server url) went in on Nov 25 and are not repeated here.
 
-## 1. settlementUpTo changed from 15000000 to 0 on every accepted line, with no notice
+## 1. settlementUpTo shows a provisional 15000000 that later drops to 0 with below_minimum
 
 On Dec 1 my 8 accepted lines each showed `settlementUpTo: "15000000"`. On Dec 5 the same 8 lines show
-`settlementUpTo: "0"` and a new `zeroPayReason: "below_minimum"`. Nothing on the receipt says when the
-value changed or why the limit dropped after the verdict. I had already told readers each line could
-still earn up to 15 USDC at settlement.
-Asked for: a `settlementUpToChangedAt` timestamp, or a short history, and the reason set in the same
-write that changes the limit.
+`settlementUpTo: "0"` together with `zeroPayReason: "below_minimum"`. My one line that cleared the floor
+on Dec 5 still shows `15000000`. So the first value looks like a provisional ceiling that is zeroed
+when the floor check fails, but the receipt does not say so, and I had already told readers each line
+could still earn up to 15 USDC at settlement.
+Asked for: document that `settlementUpTo` is zeroed together with `below_minimum`, or leave it null on
+the receipt until the floor check has run, and add a timestamp for when it changed.
 
 ## 2. Accepted rationales were overwritten with boilerplate
 

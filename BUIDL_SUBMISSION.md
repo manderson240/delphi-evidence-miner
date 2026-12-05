@@ -68,9 +68,9 @@ uv run delphi-miner dry-run
 ### Live results (2026-12-05)
 
 - Standings from `GET /v1/limits` and `GET /v1/submissions` at 2026-12-05 19:55 UTC: `30` judged submissions across `27` distinct markets, `13` accepted, `17` duplicates (all refunded), `0` strikes. Saved in `docs/live_standing_20261205.json`, with sides per submission in `docs/submission_ledger_20261205.json`.
-- One line has paid. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a held judgment bounty of `681804` base units (0.681804 USDC) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05.
-- The other `12` accepted lines paid 0 with `zeroPayReason: below_minimum`. Facts from a market's own listed sources came back as duplicates or below the minimum. Dated local language reporting on a process the odds had not caught up with is what paid.
-- Every line in this campaign went through `scripts/grounded_submit.py`, which refuses any quote that is not verbatim in the first 8000 characters of the cited page before a slot is spent.
+- One line has earned a bounty. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a held judgment bounty of `681804` base units (0.681804 USDC) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05.
+- The other `12` accepted lines paid 0 with `zeroPayReason: below_minimum`. Facts from a market's own listed sources came back as duplicates or below the minimum. Dated local language reporting on a process the odds had not caught up with is what earned the bounty.
+- Every line submitted on 2026-12-05 went through `scripts/grounded_submit.py`, which refuses any quote that is not verbatim in the first 8000 characters of the cited page before a slot is spent.
 
 ### Limits
 

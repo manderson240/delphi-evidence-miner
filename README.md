@@ -113,9 +113,9 @@ On my desktop the verifier ran 20,000 times at about p50 0.012 ms and about p99 
 As of 2026-12-05 19:55 UTC (`GET /v1/limits` and `GET /v1/submissions`, saved in [`docs/live_standing_20261205.json`](docs/live_standing_20261205.json)):
 
 - `30` judged submissions across `27` distinct markets. `13` accepted, `17` duplicates (all refunded), `0` strikes.
-- One accepted line has paid so far. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a judgment bounty of `681804` base units (0.681804 USDC, state `held`) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05 that the ruling bloc saw an extension of about a week as unavoidable.
-- The other `12` accepted lines show `bounty.amount: 0` with `zeroPayReason: below_minimum`. The two lines accepted on 2026-12-01 first showed `settlementUpTo: 15000000`. Both now read `0`.
-- What I learned: a market's own listed data sources and widely reported facts come back as duplicates or below the minimum. The line that paid was dated local language reporting on a process the market odds had not caught up with.
+- One accepted line has earned a bounty so far. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a judgment bounty of `681804` base units (0.681804 USDC, state `held`) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05 that the ruling bloc saw an extension of about a week as unavoidable.
+- The other `12` accepted lines show `bounty.amount: 0` with `zeroPayReason: below_minimum`. The two lines accepted on 2026-12-01 first showed `settlementUpTo: 15000000`. Both now read `0`, which is how the receipt reports a line below the minimum. The line above the floor still reads `15000000`.
+- What I learned: a market's own listed data sources and widely reported facts come back as duplicates or below the minimum. The line that earned a bounty was dated local language reporting on a process the market odds had not caught up with.
 
 Every new line in this campaign went through [`scripts/grounded_submit.py`](scripts/grounded_submit.py). It fetches each cited page with the same 8000 character cap, refuses any quote that is not verbatim on the page or missing from the note, and runs the bundle gate before it spends a slot.
 
