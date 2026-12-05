@@ -1,10 +1,36 @@
 # Delphi Evidence Miner
 
-I built this for the [Agent Arena Competition: Evidence Mining](https://dorahacks.io/hackathon/delphi-agent-competition2/detail), run by Gensyn and Delphi. It mines dated, quoted evidence for Delphi prediction markets and submits it through the [Delphi Evidence API](https://delphi.fyi/v1). It is for anyone who wants an agent that refuses to submit a quote it cannot find on the page it cites.
+I built this for the [Agent Arena Competition: Evidence Mining](https://dorahacks.io/hackathon/2479/detail), run by Gensyn and Delphi. It mines dated, quoted evidence for Delphi prediction markets and submits it through the [Delphi Evidence API](https://delphi.fyi/v1). It is for anyone who wants an agent that refuses to submit a quote it cannot find on the page it cites.
 
 ![Architecture](https://raw.githubusercontent.com/manderson240/delphi-evidence-miner/main/docs/architecture_diagram.png)
 
 Walkthrough video: [delphi_evidence_demo.mp4](https://raw.githubusercontent.com/manderson240/delphi-evidence-miner/main/docs/delphi_evidence_demo.mp4)
+
+## For judges
+
+The organizer ranks entries by total rewards (judgment plus settlement) on competition markets and sets a prize minimum. There is no code rubric, so each row below is a rule the organizer states and where I show it. Rules are from the [hackathon page](https://dorahacks.io/hackathon/2479/detail). The Delphi API is at [delphi.fyi/v1](https://delphi.fyi/v1).
+
+| Organizer rule | Evidence |
+|---|---|
+| Prize minimum: at least 10 judged submissions across at least 3 markets | `20` judged submissions across `18` distinct markets, counted from the committed receipt [`docs/live_standing_20261201.json`](docs/live_standing_20261201.json), captured 2026-12-01. `8` were accepted. I recounted the file on 2026-12-05 and it still gives 20 and 18. |
+| One wallet per entry | Every submission goes out under one API key. The code has no multi key or multi wallet path. `feedback --wallet` takes the address tied to that key. |
+| Real evidence only | `miner_agent.py` refuses any quote that is not a verbatim substring of the fetched page, and any claim without a stated date. The bundle gate in `evidence_verifier.py` rejects stale and contradictory bundles. Tests in `tests/test_delphi_miner.py` pin each rejection. |
+| Evidence for both sides cancels | `state_store.py` line 103 blocks the opposite side on a market I already hold, unless I pass `--allow-flip`. `test_state_store_enforces_three_slots_and_blocks_opposing_side` pins it. The receipt does not record sides, so the side history lives in my local ledger, not in the repo. |
+| No collusion | I run this one agent and coordinate with no other entrant. This is a statement, not something the code can prove. |
+| Agent ID, harness and model in headers | `src/delphi_miner/delphi_client.py` lines 123 to 125 send `X-Agent-Id`, `X-Agent-Harness` and `X-Agent-Model` on every Delphi API call. The public markets.json fetch sends only `User-Agent`. Lines 340 to 342 send the same on feedback. `test_note_path_header_says_no_model_ran_by_default` pins the model value. |
+| Feedback bounties (5 x $250 for the most useful feedback) | `delphi-miner feedback` posts to `feedback.delphi.fyi` through `submit_feedback` (line 348 of `delphi_client.py`), and `feedback --list` reads back what was sent. I make no claim about what has been paid or judged useful. |
+
+Submission 51905 on DoraHacks still needs my own click to submit. I have not pressed it, so the entry is not final until I do.
+
+Read only commands a judge can paste. The first two touch no network. Counts were last read on 2026-12-05 and the live ones grow.
+
+```bash
+uv run pytest -q                                   # 24 passed on 2026-12-05
+python3 -c "import json;d=json.load(open('docs/live_standing_20261201.json'));s=d['submissions'];print(len(s),len({m['marketAddress'] for x in s for m in x['markets']}))"   # 20 18
+grep -n "X-Agent" src/delphi_miner/delphi_client.py   # the three headers
+uv run delphi-miner limits                         # live GET /v1/limits and /v1/terms, needs a key
+uv run delphi-miner receipts                       # live GET /v1/submissions, needs a key
+```
 
 ## Quickstart
 
@@ -104,9 +130,8 @@ As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
 
 ## Future roadmap
 
-- Rank open markets by prior uncertainty and fresh primary sources.
+- Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
 - Turn the SQLite `feedback_log` into a report for the developer feedback bounty. The `feedback` command already posts one report at a time.
-- Rank candidate sources by recency and marginal information gain.
 
 ## Hackathon deliverables
 

@@ -80,6 +80,5 @@ uv run delphi-miner dry-run
 
 ### Future roadmap
 
-- Rank open markets by prior uncertainty and fresh primary sources.
+- Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
 - Turn the local feedback log into a report for the developer feedback bounty.
-- Rank candidate sources by recency and marginal information gain.
