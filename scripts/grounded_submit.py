@@ -2,7 +2,7 @@
 
 Usage:
     uv run python scripts/grounded_submit.py evidence.json          # check only
-    uv run python scripts/grounded_submit.py evidence.json --send   # check, then submit and wait
+    uv run python scripts/grounded_submit.py evidence.json --send --model NAME   # check, submit, wait
 
 evidence.json:
     {"market": "0x...", "side": "YES", "prior": 0.5, "note": "...",
@@ -39,10 +39,14 @@ def main() -> int:
     ap.add_argument("--send", action="store_true")
     ap.add_argument(
         "--model",
-        default="claude-opus-5-5",
-        help="X-Agent-Model: the model that wrote the note",
+        default=None,
+        help="X-Agent-Model: the model that wrote the note (required with --send)",
     )
     args = ap.parse_args()
+    if args.send and not args.model:
+        ap.error(
+            "--send needs --model, so the X-Agent-Model header names who wrote the note"
+        )
 
     ev = json.loads(args.evidence.read_text(encoding="utf-8"))
     market, side, note = ev["market"], ev["side"].upper(), ev["note"].strip()
