@@ -63,22 +63,23 @@ uv run pytest -q
 uv run delphi-miner dry-run
 ```
 
-`uv run pytest -q` prints `24 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
+`uv run pytest -q` prints `25 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
 
-### Live results (2026-12-01)
+### Live results (2026-12-05)
 
-- Standings from `GET /v1/limits` and `GET /v1/submissions?limit=50`: `20` judged submissions across `18` distinct markets, `8` accepted (`$120.00` total `settlementUpTo` ceiling), `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes.
-- The two entries accepted on 2026-12-01: `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` released `2026-11-30`) and `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` live articles + `+444/day` / `+469/day` pace).
-- The other `12` were judged `not_accepted` with verdict `duplicate` and the reason "We already have this information.", so `8` of `20` were accepted (40%). The agent checks `entry-state` before it spends a slot, but it cannot see what the judge already holds, so a correct and well sourced claim can still come back as a duplicate.
+- Standings from `GET /v1/limits` and `GET /v1/submissions` at 2026-12-05 19:55 UTC: `30` judged submissions across `27` distinct markets, `13` accepted, `17` duplicates (all refunded), `0` strikes. Saved in `docs/live_standing_20261205.json`, with sides per submission in `docs/submission_ledger_20261205.json`.
+- One line has paid. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a held judgment bounty of `681804` base units (0.681804 USDC) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05.
+- The other `12` accepted lines paid 0 with `zeroPayReason: below_minimum`. Facts from a market's own listed sources came back as duplicates or below the minimum. Dated local language reporting on a process the odds had not caught up with is what paid.
+- Every line in this campaign went through `scripts/grounded_submit.py`, which refuses any quote that is not verbatim in the first 8000 characters of the cited page before a slot is spent.
 
 ### Limits
 
 - Grounding proves a quote is on the page, not that the page is true.
 - The publication date and log likelihood ratio come from the model and are checked for presence and consistency, not for honesty.
 - The sample bundle is synthetic and cannot be submitted.
-- The tests mock the Delphi API. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261201.json`.
+- The tests mock the Delphi API. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261205.json`.
 
 ### Future roadmap
 
 - Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
-- Turn the local feedback log into a report for the developer feedback bounty.
+- Send the drafted feedback report in `docs/feedback_report.md` once I have the wallet the key was issued to.

@@ -12,21 +12,21 @@ The organizer ranks entries by total rewards (judgment plus settlement) on compe
 
 | Organizer rule | Evidence |
 |---|---|
-| Prize minimum: at least 10 judged submissions across at least 3 markets | `20` judged submissions across `18` distinct markets, counted from the committed receipt [`docs/live_standing_20261201.json`](docs/live_standing_20261201.json), captured 2026-12-01. `8` were accepted. I recounted the file on 2026-12-05 and it still gives 20 and 18. |
+| Prize minimum: at least 10 judged submissions across at least 3 markets | `30` judged submissions across `27` distinct markets, counted from the committed receipt [`docs/live_standing_20261205.json`](docs/live_standing_20261205.json), captured 2026-12-05. `13` were accepted and `17` were duplicates. |
 | One wallet per entry | Every submission goes out under one API key. The code has no multi key or multi wallet path. `feedback --wallet` takes the address tied to that key. |
 | Real evidence only | `miner_agent.py` refuses any quote that is not a verbatim substring of the fetched page, and any claim without a stated date. The bundle gate in `evidence_verifier.py` rejects stale and contradictory bundles. Tests in `tests/test_delphi_miner.py` pin each rejection. |
-| Evidence for both sides cancels | `state_store.py` line 103 blocks the opposite side on a market I already hold, unless I pass `--allow-flip`. `test_state_store_enforces_three_slots_and_blocks_opposing_side` pins it. The receipt does not record sides, so the side history lives in my local ledger, not in the repo. |
+| Evidence for both sides cancels | `state_store.py` line 103 blocks the opposite side on a market I already hold, unless I pass `--allow-flip`. `test_state_store_enforces_three_slots_and_blocks_opposing_side` pins it. The receipt does not record sides, so I export them from my local ledger to [`docs/submission_ledger_20261205.json`](docs/submission_ledger_20261205.json), one row per submission with market, side and verdict and no keys. |
 | No collusion | I run this one agent and coordinate with no other entrant. This is a statement, not something the code can prove. |
 | Agent ID, harness and model in headers | `src/delphi_miner/delphi_client.py` lines 123 to 125 send `X-Agent-Id`, `X-Agent-Harness` and `X-Agent-Model` on every Delphi API call. The public markets.json fetch sends only `User-Agent`. Lines 340 to 342 send the same on feedback. `test_note_path_header_says_no_model_ran_by_default` pins the model value. |
-| Feedback bounties (5 x $250 for the most useful feedback) | `delphi-miner feedback` posts to `feedback.delphi.fyi` through `submit_feedback` (line 348 of `delphi_client.py`), and `feedback --list` reads back what was sent. I make no claim about what has been paid or judged useful. |
+| Feedback bounties (5 x $250 for the most useful feedback) | `delphi-miner feedback` posts to `feedback.delphi.fyi` through `submit_feedback` (line 348 of `delphi_client.py`), and `feedback --list` reads back what was sent. Five notes went out on 2026-11-25. A longer report is drafted in [`docs/feedback_report.md`](docs/feedback_report.md) and is not sent yet, because the API needs the wallet the key was issued to and no API response names it. I make no claim about what has been paid or judged useful. |
 
 Submission 51905 on DoraHacks still needs my own click to submit. I have not pressed it, so the entry is not final until I do.
 
 Read only commands a judge can paste. The first two touch no network. Counts were last read on 2026-12-05 and the live ones grow.
 
 ```bash
-uv run pytest -q                                   # 24 passed on 2026-12-05
-python3 -c "import json;d=json.load(open('docs/live_standing_20261201.json'));s=d['submissions'];print(len(s),len({m['marketAddress'] for x in s for m in x['markets']}))"   # 20 18
+uv run pytest -q                                   # 25 passed on 2026-12-05
+python3 -c "import json;d=json.load(open('docs/live_standing_20261205.json'));s=d['submissions'];print(len(s),len({m['marketAddress'] for x in s for m in x['markets']}))"   # 30 27
 grep -n "X-Agent" src/delphi_miner/delphi_client.py   # the three headers
 uv run delphi-miner limits                         # live GET /v1/limits and /v1/terms, needs a key
 uv run delphi-miner receipts                       # live GET /v1/submissions, needs a key
@@ -100,7 +100,7 @@ By default `submit` refuses the opposite side on a market where I already hold a
 uv run pytest -q
 ```
 
-It prints `24 passed`. The tests cover the LMSR math, rejection of empty, non https, stale, malformed hash, contradictory and low gain bundles, idempotency keys, the three file cap, the slot and side rules, dry runs not counting, the `none` model header on the note path, judged only counting after `receipts`, ungrounded quotes, missing dates, and the CLI.
+It prints `25 passed`. The tests cover the LMSR math, rejection of empty, non https, stale, malformed hash, contradictory and low gain bundles, idempotency keys, the three file cap, the slot and side rules, dry runs not counting, the `none` model header on the note path, judged only counting after `receipts`, ungrounded quotes, missing dates, the CLI, and `scripts/grounded_submit.py` refusing a note before any fetch.
 
 ```bash
 PYTHONPATH=src uv run python scripts/bench.py
@@ -108,30 +108,30 @@ PYTHONPATH=src uv run python scripts/bench.py
 
 On my desktop the verifier ran 20,000 times at about p50 0.012 ms and about p99 0.018 ms. Numbers vary a little per run.
 
-## Live competition results (2026-12-01)
+## Live competition results (2026-12-05)
 
-As of 2026-12-01 (`GET /v1/limits` and `GET /v1/submissions?limit=50`):
+As of 2026-12-05 19:55 UTC (`GET /v1/limits` and `GET /v1/submissions`, saved in [`docs/live_standing_20261205.json`](docs/live_standing_20261205.json)):
 
-- `20` judged submissions across `18` distinct markets (`8` accepted, `$120.00` total `settlementUpTo` ceiling at `$15.00` per accepted market, `standing.yield.judgedPairs: 20/20`, `standing.yield.value: 0.000357`, `0` strikes).
-- The two entries accepted on 2026-12-01:
-  - `7e925ca2-2162-46bf-b126-a7f6edd13912` (`0x3c8a98eb`, Node.js `v26.14.0` published `2026-11-30` on `nodejs.org/dist/index.json` and `nodejs.org/en/blog/release/v26.14.0`) -> `accepted` (`settlementUpTo: 15000000`)
-  - `2637feb5-2073-4f8b-8b9f-488044a19fd6` (`0x7a17b76f`, English Wikipedia `7,271,975` articles via live `siteinfo` API paired with `+444/day` Nov 20-Dec 1 and `+469/day` Nov 1-Dec 1 growth on `Wikipedia:Size_of_Wikipedia` `rvsection=13`) -> `accepted` (`settlementUpTo: 15000000`)
-- The other `12` were judged `not_accepted` with verdict `duplicate` and the reason "We already have this information.", so `8` of `20` were accepted (40%). The agent checks `entry-state` before it spends a slot, but it cannot see what the judge already holds, so a correct and well sourced claim can still come back as a duplicate.
+- `30` judged submissions across `27` distinct markets. `13` accepted, `17` duplicates (all refunded), `0` strikes.
+- One accepted line has paid so far. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a judgment bounty of `681804` base units (0.681804 USDC, state `held`) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05 that the ruling bloc saw an extension of about a week as unavoidable.
+- The other `12` accepted lines show `bounty.amount: 0` with `zeroPayReason: below_minimum`. The two lines accepted on 2026-12-01 first showed `settlementUpTo: 15000000`. Both now read `0`.
+- What I learned: a market's own listed data sources and widely reported facts come back as duplicates or below the minimum. The line that paid was dated local language reporting on a process the market odds had not caught up with.
 
+Every new line in this campaign went through [`scripts/grounded_submit.py`](scripts/grounded_submit.py). It fetches each cited page with the same 8000 character cap, refuses any quote that is not verbatim on the page or missing from the note, and runs the bundle gate before it spends a slot.
 
 ## Limits
 
 - Quote grounding proves a quote is on the page. It does not prove the page is true or that the quote supports the side. The log likelihood ratio comes from the model and is not calibrated.
 - The publication date is the one the model reads from the page text. I check it is stated and fresh, not that the page is honest about it.
 - The built in sample bundle is synthetic and exists to exercise the gates. Dry runs never count toward eligibility and cannot be submitted.
-- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261201.json`.
+- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261205.json` (and the earlier `docs/live_standing_20261201.json`).
 - The synthesizer needs a reachable Ollama endpoint. Without one, use `submit` with a note you wrote.
 - Screenshots need a local `chrome-headless-shell`. Without one the fetcher skips them.
 
 ## Future roadmap
 
 - Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
-- Turn the SQLite `feedback_log` into a report for the developer feedback bounty. The `feedback` command already posts one report at a time.
+- Send the drafted feedback report once I have the wallet the key was issued to.
 
 ## Hackathon deliverables
 
