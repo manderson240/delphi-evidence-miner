@@ -1,0 +1,612 @@
+{
+  "captured_utc": "2026-12-06T05:03Z",
+  "note": "One row per submission and market. Side comes from my local SQLite ledger, joined by submission id. No keys, agent id or wallet.",
+  "rows": [
+    {
+      "submission_id": "d3c08662-4528-4fea-922d-e99209e5bfe4",
+      "created_at": "2026-11-25T20:31:39.857Z",
+      "market": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://github.com/nodejs/node/pull/67664",
+        "https://nodejs.org/dist/index.json"
+      ]
+    },
+    {
+      "submission_id": "b6b9fcb3-04a2-4382-893b-a3f8e38065bf",
+      "created_at": "2026-11-25T20:31:41.261Z",
+      "market": "0xf640443d15af94932e1a7294c15312f0ad9e1136",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://github.com/golang/go/milestone/457",
+        "https://go.dev/doc/devel/release"
+      ]
+    },
+    {
+      "submission_id": "fff7d8db-0045-4c1e-b2c1-db955f3cf364",
+      "created_at": "2026-11-25T20:31:42.322Z",
+      "market": "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json",
+        "https://en.wikipedia.org/wiki/Wikipedia:Size_of_Wikipedia"
+      ]
+    },
+    {
+      "submission_id": "f59116e6-31f8-48d3-a5ae-ad6a7fc56986",
+      "created_at": "2026-11-25T20:31:43.044Z",
+      "market": "0x921e39354e4bfc18251ad1b1c80eec1a3940ab82",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://github.com/oven-sh/bun/releases",
+        "https://github.com/oven-sh/bun/pull/49596"
+      ]
+    },
+    {
+      "submission_id": "ed2cac36-8bcb-4c44-a4d7-89c7ccc2ea57",
+      "created_at": "2026-11-25T20:31:43.806Z",
+      "market": "0xda5d046f5bac4bbfa5abe32bc52787725548d4ee",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://datatracker.ietf.org/doc/draft-ietf-mpls-mna-ioam/",
+        "https://datatracker.ietf.org/iesg/agenda/"
+      ]
+    },
+    {
+      "submission_id": "c00e7a45-7a07-4808-b091-661501a57346",
+      "created_at": "2026-11-26T01:22:30.783Z",
+      "market": "0x6d14f2291c886a3469e988a7f80d307802a40c0a",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.dol.gov/ui/data.pdf"
+      ]
+    },
+    {
+      "submission_id": "9cfeecf8-175f-4f02-9e5f-ba1671f6e32c",
+      "created_at": "2026-11-26T01:22:31.462Z",
+      "market": "0x94dbba7c9b44b788a701602ab6d919ff7b7fc38a",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://data.bs.ch/api/explore/v2.1/catalog/datasets/100223/records?where=abstimmungen%3D%22Ja%22%20AND%20tage_bis_urnengang%3D4&order_by=datum_urnengang%20desc&limit=12",
+        "https://www.admin.ch/gov/en/start/documentation/votes.html"
+      ]
+    },
+    {
+      "submission_id": "11a4c6f3-6689-45b6-b669-74a6c4836bd9",
+      "created_at": "2026-11-26T01:22:32.214Z",
+      "market": "0x96fd040517bbf73b2980e700e9a164d6efe672ec",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261106/dq261106a-eng.htm",
+        "https://www150.statcan.gc.ca/n1/dai-quo/index-eng.htm"
+      ]
+    },
+    {
+      "submission_id": "ceb9b049-1143-412a-a609-25945256c312",
+      "created_at": "2026-11-26T01:22:32.872Z",
+      "market": "0x55224cfb33522244ac64f969e5a38a5d4413fc23",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.esri.cao.go.jp/en/sna/data/sokuhou/files/2026/qe263/pdf/gaiyou2631_e.pdf",
+        "https://www.esri.cao.go.jp/en/stat/juchu/2026/2609juchu-e.html"
+      ]
+    },
+    {
+      "submission_id": "6453e652-f904-4f2f-9812-c1edf4f48669",
+      "created_at": "2026-11-26T01:22:33.515Z",
+      "market": "0x42fdc3fb099766fd01289f215cd399146e1f224e",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.fide.com/salesforce-fide-world-championship-match-gukesh-and-sindarov-size-each-other-up/",
+        "https://www.fide.com/salesforce-fide-world-championship-match-a-draw-in-the-opening-game/"
+      ]
+    },
+    {
+      "submission_id": "e1492aa8-882e-4d0b-a96f-9ea9a6572275",
+      "created_at": "2026-11-26T03:00:25.159Z",
+      "market": "0x71917b135a4702a3ae7276acbb2c42509e72ea8c",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.stats.gov.cn/english/PressRelease/202611/t20261123_1965936.html",
+        "https://www.stats.gov.cn/english/PressRelease/202611/t20261111_1965806.html"
+      ]
+    },
+    {
+      "submission_id": "1064d8bb-3208-4109-a041-9621d9254925",
+      "created_at": "2026-11-26T03:00:25.912Z",
+      "market": "0x10d5075e3fb5b43f3d67205cd89694b97a92d0e1",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/october2026",
+        "https://www.ons.gov.uk/economy/grossdomesticproductgdp/bulletins/gdpmonthlyestimateuk/september2026"
+      ]
+    },
+    {
+      "submission_id": "a95641b0-1f0e-48fa-bc70-a6b394ea3abf",
+      "created_at": "2026-11-26T03:00:26.818Z",
+      "market": "0x61be752b093bb2ac3b7019360543fa97056eb2b6",
+      "side": "NO",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.bankofcanada.ca/2026/10/fad-press-release-2026-10-28/",
+        "https://www150.statcan.gc.ca/n1/daily-quotidien/261106/dq261106a-eng.htm"
+      ]
+    },
+    {
+      "submission_id": "8e124e76-7128-4aa1-a137-92193dd9747d",
+      "created_at": "2026-11-26T03:00:27.668Z",
+      "market": "0x94a46dbc0e0a16e7177b792062b3786d94983179",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+        "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+      ]
+    },
+    {
+      "submission_id": "37d76acd-b1ef-4870-a9e6-39b5100a0b2f",
+      "created_at": "2026-11-26T03:00:28.380Z",
+      "market": "0x48c2f4d761be00f8d9342a7de34d54673c506631",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.tcmb.gov.tr/wps/wcm/connect/EN/TCMB+EN/Main+Menu/Statistics/Inflation+Data/Consumer+Prices"
+      ]
+    },
+    {
+      "submission_id": "7e925ca2-2162-46bf-b126-a7f6edd13912",
+      "created_at": "2026-12-01T15:18:51.786Z",
+      "market": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://nodejs.org/dist/index.json",
+        "https://nodejs.org/en/blog/release/v26.14.0"
+      ]
+    },
+    {
+      "submission_id": "fb32030e-41e3-46a4-880f-a3410155a813",
+      "created_at": "2026-12-01T15:18:52.205Z",
+      "market": "0x9a6645fbd87058b37eeef4aa7b87bab54f6a3879",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.cpc.ncep.noaa.gov/products/predictions/610day/fxus06.html",
+        "https://api.weather.gov/gridpoints/OKX/34,45/forecast"
+      ]
+    },
+    {
+      "submission_id": "2637feb5-2073-4f8b-8b9f-488044a19fd6",
+      "created_at": "2026-12-01T15:18:52.479Z",
+      "market": "0x7a17b76f7f1cda20e8bc5a88166c4732e6db39f5",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://en.wikipedia.org/w/api.php?action=query&meta=siteinfo&siprop=statistics&format=json",
+        "https://en.wikipedia.org/w/api.php?action=query&titles=Wikipedia:Size_of_Wikipedia&prop=revisions&rvlimit=1&rvprop=timestamp|content&rvslots=main&rvsection=13&format=json"
+      ]
+    },
+    {
+      "submission_id": "30197e57-16b5-4ad3-985b-2a4bc8bc3c49",
+      "created_at": "2026-12-01T15:18:52.862Z",
+      "market": "0x829818f0b3fdf066746c9824331f9f9c6f5b14f0",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://apisidra.ibge.gov.br/values/t/7062/n1/all/v/355/p/last%203?formato=json",
+        "https://servicodados.ibge.gov.br/api/v3/noticias/?qtd=5&de=11-26-2026&ate=11-26-2026&busca=IPCA-15"
+      ]
+    },
+    {
+      "submission_id": "3dcb3c30-f7b6-449c-a531-961924c43c57",
+      "created_at": "2026-12-01T15:18:53.173Z",
+      "market": "0x1340f8f42377054932a7f9ffd5d1d590a5992567",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://ir.eia.gov/ngs/ngs.html",
+        "https://api.weather.gov/gridpoints/LOT/76,73/forecast"
+      ]
+    },
+    {
+      "submission_id": "69b3e4f6-d9c1-42e7-bf85-a9704ef5e1e1",
+      "created_at": "2026-12-05T18:54:44.334Z",
+      "market": "0x0ba8151e9fb470e69edd742753481e04e75fea78",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/vckm6/stageflow/forecast"
+      ]
+    },
+    {
+      "submission_id": "fc5b5592-bb81-4610-b861-967ce0b0c189",
+      "created_at": "2026-12-05T18:57:23.634Z",
+      "market": "0xe438f9d45b47f15bfabc3c845208312d4d1f3c8b",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/eadm7/stageflow/forecast"
+      ]
+    },
+    {
+      "submission_id": "97fa7ab1-eab9-432a-9235-17f93ea8ee12",
+      "created_at": "2026-12-05T19:01:47.694Z",
+      "market": "0xf97c4db3f80babf5563dfd0668a9f22449daf4e2",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://api.water.noaa.gov/nwps/v1/gauges/ciri2/stageflow/forecast"
+      ]
+    },
+    {
+      "submission_id": "b6511e5a-e7a7-41d5-8e6d-fe0f7d126ff4",
+      "created_at": "2026-12-05T19:25:34.518Z",
+      "market": "0x169f02be2177934e0d9fbb29c52b1d6d1891026c",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://topics.smt.docomo.ne.jp/article/mainichi/politics/mainichi-20261204k0000m010284000c?fm",
+        "https://news.tv-asahi.co.jp/news_politics/articles/000552974.html"
+      ]
+    },
+    {
+      "submission_id": "76c7f0d0-567a-47eb-ad94-981a4a592145",
+      "created_at": "2026-12-05T19:27:29.724Z",
+      "market": "0x55224cfb33522244ac64f969e5a38a5d4413fc23",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.dir.co.jp/report/research/economics/japan/20261201_026223.html",
+        "https://www.murc.jp/library/economyresearch/forecast/gdp/gdp_est_2612/"
+      ]
+    },
+    {
+      "submission_id": "e6220b67-57ff-42cf-9014-e06fb73162fb",
+      "created_at": "2026-12-05T19:31:10.248Z",
+      "market": "0xfdac0b329c1eeccb338d7acc0ec4b537dcfc58c2",
+      "side": "NO",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.srf.ch/news/schweiz/bundesratswahl/kronfavorit-unter-druck-die-charmeoffensive-von-bundesratskandidat-thomas-aeschi",
+        "https://www.nzz.ch/schweiz/pierre-alain-schnegg-der-schattenkandidat-im-bundesratswahlkampf-ld.10081998"
+      ]
+    },
+    {
+      "submission_id": "1deedf11-3eed-4c26-82a1-23dc4888333b",
+      "created_at": "2026-12-05T19:38:58.221Z",
+      "market": "0xfee878bd1cbb4ce4c56466242200ed29cbc2c5a9",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": null,
+      "refunded": null,
+      "bounty": {
+        "amount": "681804",
+        "state": "held"
+      },
+      "settlementUpTo": "15000000",
+      "links": [
+        "https://news.tv-asahi.co.jp/news_politics/articles/000552974.html",
+        "https://news.yahoo.co.jp/articles/5fd238481927945eecd27afb78d4720f95bac5e4"
+      ]
+    },
+    {
+      "submission_id": "0b803660-28e3-4d71-bb63-290da7a0185d",
+      "created_at": "2026-12-05T19:42:41.037Z",
+      "market": "0x141c1def5ce0797f46ca53cd196eebe0f9e45f12",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://tn.com.ar/campo/2026/12/04/la-estimacion-de-cosecha-de-trigo-fue-elevada-en-64-y-llega-a-25-millones-de-toneladas/",
+        "https://www.ruralprimicias.com.ar/la-bolsa-de-cereales-elevo-a-25-millones-de-toneladas-la-proyeccion-de-trigo/"
+      ]
+    },
+    {
+      "submission_id": "d14b665b-91af-42c4-952f-a495b25aee98",
+      "created_at": "2026-12-05T19:45:13.379Z",
+      "market": "0x2a157ad1591cec9d7e96e6d818bf510249e4a108",
+      "side": "NO",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.hindustantimes.com/cities/delhi-news/delhis-air-quality-remains-very-poor-for-second-day-improvement-likely-from-monday-101796385563265.html",
+        "https://indianexpress.com/article/cities/delhi/delhi-aqi-very-poor-transport-emissions-top-pollution-contributor-10993274/"
+      ]
+    },
+    {
+      "submission_id": "762c9805-6e37-4f8d-b38d-fa2093198ef8",
+      "created_at": "2026-12-05T19:49:04.271Z",
+      "market": "0x36f7937d5210adb8e04ebc01c2cb029be57d8f69",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.fide.com/salesforce-fide-world-championship-match-2026-game-9-roller-coaster-game-ends-in-a-draw/"
+      ]
+    },
+    {
+      "submission_id": "63c19e88-dc20-43a4-b22b-d21d065b51b2",
+      "created_at": "2026-12-06T04:46:11.272Z",
+      "market": "0x11ec7cd4e28289a57cac7ecb676f1803d8fccf98",
+      "side": "YES",
+      "status": "accepted",
+      "verdict": "accepted",
+      "zeroPayReason": "below_minimum",
+      "refunded": null,
+      "bounty": {
+        "amount": "0",
+        "state": "none"
+      },
+      "settlementUpTo": "0",
+      "links": [
+        "https://www.srf.ch/news/schweiz/bundesratswahl/bundesratswahl-wie-stehen-die-chancen-von-schnegg"
+      ]
+    },
+    {
+      "submission_id": "6f876325-5966-4927-8a9d-61ee13c70546",
+      "created_at": "2026-12-06T04:49:27.966Z",
+      "market": "0x10f7f232cf20f579ef3929d699e49e8ffd4c1e94",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.lequotidiendumedecin.fr/liberal-soins-de-ville/plfss-2027-apres-le-rejet-en-commission-lecornu-pret-degainer-le-493"
+      ]
+    },
+    {
+      "submission_id": "656aed29-ffbc-4ed5-be19-0b6ce8cd082f",
+      "created_at": "2026-12-06T04:52:06.955Z",
+      "market": "0xfcea3adcca7457feee5c95323f1440dd1b150f18",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.i24news.tv/en/news/israel/politics/artc-eisenkot-expected-to-declare-he-can-form-government-before-sunday-deadline"
+      ]
+    },
+    {
+      "submission_id": "76871dcf-8047-46f1-abf4-7ffcbd7c6fad",
+      "created_at": "2026-12-06T04:54:39.954Z",
+      "market": "0x2b7c2f3fc81678be6b7bae7ac24cf5f99b6e0326",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.altenheim.net/pflegeneuordnungsgesetz-sozialraumbudget-in-geplanter-form-vom-tisch/"
+      ]
+    },
+    {
+      "submission_id": "60cbb372-cd78-4526-88de-1aa8e47592ab",
+      "created_at": "2026-12-06T04:57:27.578Z",
+      "market": "0x9b1f375767e95d217e86f187fd8ab429120ed251",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://www.nau.ch/politik/regional/zurcher-stadtparlament-diskutiert-uber-169-budget-antrage-67210768"
+      ]
+    },
+    {
+      "submission_id": "e3576269-144e-457c-bae7-2754fa78944a",
+      "created_at": "2026-12-06T05:00:18.995Z",
+      "market": "0x516fe83b5bc73293937c4a1d2bbc777cfdec40f3",
+      "side": "YES",
+      "status": "not_accepted",
+      "verdict": "duplicate",
+      "zeroPayReason": null,
+      "refunded": true,
+      "bounty": null,
+      "settlementUpTo": null,
+      "links": [
+        "https://uk.news.yahoo.com/bus-company-committed-settling-pay-144921086.html"
+      ]
+    }
+  ]
+}
