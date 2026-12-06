@@ -10,6 +10,7 @@ import time
 from pathlib import Path
 from typing import Iterable
 
+from delphi_miner import duplicate_guard
 from delphi_miner.delphi_client import (
     AttachmentFile,
     DelphiClient,
@@ -176,6 +177,11 @@ def cmd_submit(
     entry_state = client.get_entry_state(market)
     if not entry_state.get("canSubmit"):
         print(json.dumps({"submitted": False, "reason": f"entry_state:{entry_state.get('reason')}", "entry_state": entry_state}, indent=2))
+        return 1
+
+    reasons = duplicate_guard.precheck(client, market=market, note=note, links=links, entry_state=entry_state)
+    if reasons:
+        print(json.dumps({"submitted": False, "reason": "likely_duplicate", "detail": reasons, "market": market}, indent=2))
         return 1
 
     try:

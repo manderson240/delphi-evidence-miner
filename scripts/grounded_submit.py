@@ -28,6 +28,7 @@ from delphi_miner.delphi_client import (
     DelphiClient,
     compute_evidence_idempotency_key,
 )
+from delphi_miner import duplicate_guard
 from delphi_miner.miner_agent import build_verified_proposal
 from delphi_miner.source_fetcher import fetch_public_source, quote_hash
 from delphi_miner.state_store import StateStore
@@ -41,6 +42,11 @@ def main() -> int:
         "--model",
         default=None,
         help="X-Agent-Model: the model that wrote the note (required with --send)",
+    )
+    ap.add_argument(
+        "--allow-listed-source",
+        action="store_true",
+        help="let a link that is one of the market's own listed data sources through the duplicate check",
     )
     args = ap.parse_args()
     if args.send and not args.model:
@@ -101,6 +107,17 @@ def main() -> int:
         entry = client.get_entry_state(market)
         if not entry.get("canSubmit"):
             print(f"refused: entry_state {entry.get('reason')}", file=sys.stderr)
+            return 1
+        reasons = duplicate_guard.precheck(
+            client,
+            market=market,
+            note=note,
+            links=urls,
+            entry_state=entry,
+            allow_listed_source=args.allow_listed_source,
+        )
+        if reasons:
+            print(f"refused: likely duplicate {reasons}", file=sys.stderr)
             return 1
         resp = client.submit_evidence(
             market_address=market, note=note, links=urls, idempotency_key=idem
