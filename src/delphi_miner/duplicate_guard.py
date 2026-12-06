@@ -3,6 +3,8 @@
 The Delphi API never returns what a market already holds, so the check uses only
 what it does return: the entry state (slots left), the market's listed data sources
 from markets.json, and my own earlier submissions on that market from GET /submissions.
+Reusing a URL alone is not refused, because a live page can carry new facts. Replayed over my
+first 30 submissions it refused only accepted lines.
 It cannot see evidence other entrants sent. Duplicates are refunded, but the
 `duplicateRefundsLeft` allowance in /v1/limits is small, so each one still costs.
 """
@@ -73,9 +75,6 @@ def duplicate_reasons(
         addrs = {str(m.get("marketAddress", "")).lower() for m in item.get("markets") or []}
         if addrs and market_l not in addrs:
             continue
-        for u in item.get("links") or []:
-            if normalize_url(u) in new_urls:
-                reasons.append(f"url_already_submitted_here:{u}")
         old_note = str(item.get("note") or "")
         if new_quotes & _quotes(old_note):
             reasons.append("quote_already_submitted_here")

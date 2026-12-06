@@ -48,12 +48,16 @@ def test_refuses_listed_data_source_unless_allowed() -> None:
     assert duplicate_reasons(**kw, listed_sources=["https://curia.eu/cal"], allow_listed_source=True) == []
 
 
-def test_refuses_url_quote_and_note_already_sent_on_this_market() -> None:
+def test_refuses_quote_and_note_already_sent_on_this_market() -> None:
     held = [_prior(NOTE, ["https://old.org/a"])]
     r = duplicate_reasons(market=MARKET, note=NOTE, links=["https://old.org/a/"], entry_state=OPEN, prior=held)
-    assert any(x.startswith("url_already_submitted_here") for x in r)
     assert "quote_already_submitted_here" in r
     assert any(x.startswith("note_overlaps_prior") for x in r)
+
+
+def test_same_url_with_new_facts_is_not_refused() -> None:
+    held = [_prior("Port traffic fell sharply in November according to the harbour authority.", ["https://old.org/a"])]
+    assert duplicate_reasons(market=MARKET, note=NOTE, links=["https://old.org/a"], entry_state=OPEN, prior=held) == []
 
 
 def test_held_market_with_genuinely_new_evidence_passes() -> None:
@@ -162,3 +166,17 @@ def test_leaderboard_parser_finds_my_row_and_only_mine() -> None:
     assert [r["rank"] for r in ns["my_rows"](parsed, "mine")] == [2]
     with pytest.raises(ValueError):
         ns["parse_standings"]("<html>no standings here</html>")
+
+
+def test_replay_counts_a_listed_source_line_as_refused() -> None:
+    ns = runpy.run_path(str(Path(__file__).resolve().parents[1] / "scripts" / "replay_guard.py"))
+    sub = lambda url, verdict: {  # noqa: E731
+        "createdAt": "2026-12-01T00:00:00Z",
+        "note": "n",
+        "links": [url],
+        "markets": [{"marketAddress": MARKET, "verdict": verdict}],
+    }
+    out = ns["replay"]({"submissions": [sub("https://curia.eu/cal", "duplicate")]}, {MARKET.lower(): ["https://curia.eu/cal"]})
+    assert out[("duplicate", "refused")] == 1
+    out = ns["replay"]({"submissions": [sub("https://other.org/x", "accepted")]}, {MARKET.lower(): ["https://curia.eu/cal"]})
+    assert out[("accepted", "sent")] == 1
