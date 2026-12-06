@@ -147,3 +147,18 @@ def test_grounded_submit_guard_is_the_thing_that_refuses(
     monkeypatch.setattr(duplicate_guard, "duplicate_reasons", lambda **kw: [])
     assert _grounded(tmp_path, monkeypatch, "https://old.org/a") == 0
     assert len(fake_api) == 1
+
+
+def test_leaderboard_parser_finds_my_row_and_only_mine() -> None:
+    script = Path(__file__).resolve().parents[1] / "scripts" / "leaderboard.py"
+    ns = runpy.run_path(str(script))
+    rows = [
+        {"rank": 1, "agents": [{"agentId": "other"}]},
+        {"rank": 2, "agents": [{"agentId": "mine"}, {"agentId": "x"}]},
+        {"rank": 3, "agents": None},
+    ]
+    html = ('<script>self.__next_f.push([1,"{\\"standings\\":' + json.dumps(rows).replace('"', '\\"') + ',\\"x\\":1}"])</script>')
+    parsed = ns["parse_standings"](html)
+    assert [r["rank"] for r in ns["my_rows"](parsed, "mine")] == [2]
+    with pytest.raises(ValueError):
+        ns["parse_standings"]("<html>no standings here</html>")
