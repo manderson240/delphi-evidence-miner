@@ -21,7 +21,7 @@ The organizer ranks entries by total rewards (judgment plus settlement) on compe
 | Agent ID, harness and model in headers | `src/delphi_miner/delphi_client.py` lines 123 to 125 send `X-Agent-Id`, `X-Agent-Harness` and `X-Agent-Model` on every Delphi API call. The public markets.json fetch sends only `User-Agent`. Lines 340 to 342 send the same on feedback. `test_note_path_header_says_no_model_ran_by_default` pins the model value. |
 | Feedback bounties (5 x $250 for the most useful feedback) | `delphi-miner feedback` posts to `feedback.delphi.fyi` through `submit_feedback` (line 348 of `delphi_client.py`), and `feedback --list` reads back what was sent. Five notes went out on 2026-11-25. A longer report is drafted in [`docs/feedback_report.md`](docs/feedback_report.md) and is not sent yet, because the API needs the wallet the key was issued to and no API response names it. I make no claim about what has been paid or judged useful. |
 
-Submission 51905 on DoraHacks still needs my own click to submit. I have not pressed it, so the entry is not final until I do.
+Submission 51905 went to DoraHacks hackathon 2479 on 2026-12-08 and is under review.
 
 Read only commands a judge can paste. The first two touch no network. Counts were last read on 2026-12-06 and the live ones grow.
 
