@@ -80,7 +80,7 @@ class StateStore:
 
     def has_idempotency_key(self, idempotency_key: str) -> bool:
         row = self.conn.execute(
-            "SELECT 1 FROM submissions WHERE idempotency_key = ?",
+            "SELECT 1 FROM submissions WHERE idempotency_key = ? AND status != 'dry_run'",
             (idempotency_key,),
         ).fetchone()
         return row is not None

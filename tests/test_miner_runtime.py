@@ -245,6 +245,37 @@ def test_dry_run_does_not_block_live_slots_or_count_eligibility(tmp_path: Path) 
         store.close()
 
 
+def test_dry_run_of_a_bundle_does_not_block_its_live_send(tmp_path: Path) -> None:
+    store = StateStore(tmp_path / "state.db")
+    try:
+        store.record_submission(
+            idempotency_key="same-bundle",
+            market_id="mkt-x",
+            side="YES",
+            status="dry_run",
+            submission_id=None,
+            kl_gain_nats=0.1,
+            posterior_prob=0.6,
+            receipt_sha256="d" * 64,
+        )
+        ok, reason = store.can_submit("mkt-x", "YES", idempotency_key="same-bundle")
+        assert ok is True, reason
+        store.record_submission(
+            idempotency_key="same-bundle",
+            market_id="mkt-x",
+            side="YES",
+            status="submitted",
+            submission_id="sub-1",
+            kl_gain_nats=0.1,
+            posterior_prob=0.6,
+            receipt_sha256="d" * 64,
+        )
+        ok, reason = store.can_submit("mkt-x", "YES", idempotency_key="same-bundle")
+        assert ok is False and reason == "duplicate_idempotency_key"
+    finally:
+        store.close()
+
+
 def test_feedback_submission_uses_x_api_key_and_validates(monkeypatch: pytest.MonkeyPatch) -> None:
     calls: list[dict[str, Any]] = []
 

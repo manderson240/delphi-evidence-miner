@@ -64,7 +64,7 @@ uv run pytest -q
 uv run delphi-miner dry-run
 ```
 
-`uv run pytest -q` prints `39 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
+`uv run pytest -q` prints `40 passed`. `dry-run` verifies a built in sample bundle and stores it as a dry run, which never counts toward eligibility.
 
 ### Live results (2026-12-06)
 

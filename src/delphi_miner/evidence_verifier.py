@@ -47,13 +47,15 @@ def verify_and_score_evidence(
     prior_prob: float,
     claims: Sequence[EvidenceClaim],
     *,
-    now_ts: int = 1794850000,
+    now_ts: int | None = None,
     max_staleness_sec: int = 604800,
     max_llr_dispersion: float = 1.5,
     min_kl_gain: float = 0.005,
 ) -> EvidenceBundleVerdict:
     """Audit citations for provenance, freshness, sheaf coherence ($H^1$), and KL gain."""
     t0 = time.perf_counter()
+    if now_ts is None:
+        now_ts = int(time.time())
     violations: list[str] = []
 
     if not claims:

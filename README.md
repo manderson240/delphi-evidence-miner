@@ -26,7 +26,7 @@ Submission 51905 on DoraHacks still needs my own click to submit. I have not pre
 Read only commands a judge can paste. The first two touch no network. Counts were last read on 2026-12-06 and the live ones grow.
 
 ```bash
-uv run pytest -q                                   # 39 passed on 2026-12-06
+uv run pytest -q                                   # 40 passed on 2026-12-08
 python3 -c "import json;d=json.load(open('docs/live_standing_20261206.json'));s=d['submissions'];print(len(s),len({m['marketAddress'] for x in s for m in x['markets']}))"   # 36 33
 uv run python scripts/replay_guard.py docs/live_standing_20261205.json   # 2026-12-06: accepted would refuse 3 of 13, duplicate would refuse 6 of 17
 grep -n "X-Agent" src/delphi_miner/delphi_client.py   # the three headers
@@ -104,7 +104,7 @@ By default `submit` refuses the opposite side on a market where I already hold a
 uv run pytest -q
 ```
 
-It prints `39 passed`. The tests cover the LMSR math, rejection of empty, non https, stale, malformed hash, contradictory and low gain bundles, idempotency keys, the three file cap, the slot and side rules, dry runs not counting, the `none` model header on the note path, judged only counting after `receipts`, ungrounded quotes, missing dates, the CLI, `scripts/grounded_submit.py` refusing a note before any fetch, and the duplicate guard. Two guard tests send a repeat through `submit` and `grounded_submit` and fail if the guard call is removed, and two more show the same repeat goes out when the guard is neutralised.
+It prints `40 passed`. The tests cover the LMSR math, rejection of empty, non https, stale, malformed hash, contradictory and low gain bundles, idempotency keys, the three file cap, the slot and side rules, dry runs not counting or blocking the live send of the same bundle, the `none` model header on the note path, judged only counting after `receipts`, ungrounded quotes, missing dates, the CLI, `scripts/grounded_submit.py` refusing a note before any fetch, and the duplicate guard. Two guard tests send a repeat through `submit` and `grounded_submit` and fail if the guard call is removed, and two more show the same repeat goes out when the guard is neutralised.
 
 ```bash
 PYTHONPATH=src uv run python scripts/bench.py
@@ -121,7 +121,7 @@ As of 2026-12-06 05:03 UTC (`GET /v1/limits`, `GET /v1/submissions` and the stan
 - On 2026-12-06 I added six lines through `scripts/grounded_submit.py`. One was accepted with zero pay (the Swiss Federal Council ballot count, from a Swiss public broadcaster report in German). Five came back as duplicates: the French PLFSS 49.3 market, the Knesset confidence vote, a German Bundestag care bill, the Zurich city budget and the Brighton bus strike. All five used dated news or trade press that other entrants evidently found too. The duplicate guard did not refuse any of them, because it can only see my own earlier lines and the market's listed sources.
 - What the data says: a market's listed sources and widely reported facts come back as duplicates or below the minimum. Replaying the guard over the first 30 lines with `scripts/replay_guard.py` shows it would have refused `6` of `17` duplicates and `3` of `13` accepted lines, and those three accepted lines paid `0`.
 
-Every new line in this campaign went through [`scripts/grounded_submit.py`](scripts/grounded_submit.py). It fetches each cited page with the same 8000 character cap, refuses any quote that is not verbatim on the page or missing from the note, and runs the bundle gate before it spends a slot. `scripts/save_standing.py` writes the dated receipt.
+Every line submitted on 2026-12-05 and 2026-12-06 went through [`scripts/grounded_submit.py`](scripts/grounded_submit.py). It fetches each cited page with the same 8000 character cap, refuses any quote that is not verbatim on the page or missing from the note, and runs the bundle gate before it spends a slot. `scripts/save_standing.py` writes the dated receipt.
 
 ## Limits
 
