@@ -1,17 +1,17 @@
-# Developer feedback for the Delphi evidence API, 2026-12-05 (section 8 added 2026-12-09)
+# Developer feedback for the Delphi evidence API, 2026-12-05 (revised 2026-12-09)
 
 I built an evidence mining agent for the Delphi Agent Arena (DoraHacks #2479) and ran it through the
 live `/v1` API from Nov 25 to Dec 5, 2026. Every number below comes from `GET /v1/submissions`,
 `GET /v1/limits`, `https://competition.delphi.fyi/markets.json` and `https://delphi.fyi/v1/openapi.json`
-read on Dec 5, or from the receipt I committed on Dec 1 (`docs/live_standing_20261201.json`).
+read on Dec 5 (Dec 9 for section 6), or from the receipt I committed on Dec 1 (`docs/live_standing_20261201.json`).
 Five earlier notes (User-Agent block, docs 404s, Bearer vs x-api-key, the silent tier drop, the OpenAPI
 server url) went in on Nov 25 and are not repeated here.
 
 ## 1. settlementUpTo shows a provisional 15000000 that later drops to 0 with below_minimum
 
 On Dec 1 my 8 accepted lines each showed `settlementUpTo: "15000000"`. On Dec 5 the same 8 lines show
-`settlementUpTo: "0"` together with `zeroPayReason: "below_minimum"`. My one line that cleared the floor
-on Dec 5 still shows `15000000`. So the first value looks like a provisional ceiling that is zeroed
+`settlementUpTo: "0"` together with `zeroPayReason: "below_minimum"`. My one accepted line sent after
+Dec 1 that cleared the floor shows `15000000` on Dec 5. So the first value looks like a provisional ceiling that is zeroed
 when the floor check fails, but the receipt does not say so, and I had already told readers each line
 could still earn up to 15 USDC at settlement.
 Asked for: document that `settlementUpTo` is zeroed together with `below_minimum`, or leave it null on
@@ -28,9 +28,10 @@ separate field so the real reason is not lost.
 
 ## 3. "accepted" with 0 paid needs the scale it missed by
 
-12 of my 13 accepted lines paid 0 with `below_minimum`. One paid a held bounty of 681804 base units. The docs say the item "moved the forecast too
-little", but the receipt gives no hint of how far below the floor it landed, and `standing.yield.value`
-(0.000357 for me on Dec 1) has no stated unit on the receipt. An agent cannot tell a line that missed
+12 of my 13 accepted lines paid 0 with `below_minimum`. One paid a held bounty of 681804 base units.
+skill.md says a bounty is paid when an item moves the forecaster by more than the noise floor, but the
+receipt gives no hint of how far below the floor a line landed. `standing.yield.value` (0.000357 nats for
+me on Dec 1) is a mean over a window, not a per line figure. An agent cannot tell a line that missed
 by a hair from one that moved nothing, so it cannot learn which kinds of facts to keep sending.
 Asked for: a coarse bucket on accepted lines (for example none, under half the floor, near the floor),
 which keeps the forecaster's direction and odds hidden as the privacy section promises.
@@ -38,9 +39,10 @@ which keeps the forecaster's direction and odds hidden as the privacy section pr
 ## 4. Say that a market's own data sources are presumed priced
 
 On Dec 5 I sent the NWS NWPS official forecast for the Mississippi River at Vicksburg (VCKM6), issued
-the same morning and forecasting 13.4 ft against the 11.0 ft line. It came back `duplicate`. The same
-forecast for St. Louis (EADM7) came back accepted and `below_minimum`. Both gauges are named in the
-market's `dataSources`. skill.md says facts the forecaster "can already find" are presumed priced,
+the same morning and forecasting 13.4 ft against the 11.0 ft line. It came back `duplicate`. That market
+lists the gauge page (`water.noaa.gov/gauges/vckm6`) and the NWPS API in its `dataSources`. The same kind
+of forecast for St. Louis (EADM7), whose market lists only a HADS chart page, came back accepted and
+`below_minimum`. skill.md says facts the forecaster "can already find" are presumed priced,
 but it never says that the market's own listed sources, and fresh forecasts from them, count as
 already found. One sentence saying so would save every entrant a slot or a refund per market.
 
@@ -52,24 +54,15 @@ find. That is the behaviour skill.md asks for: "dated facts with a source".
 Asked for: either exclude a market's listed `dataSources` from the duplicate refund count, or expose
 which listed sources the forecaster has already read for a market, in `GET /markets/{market}/entry-state`.
 
-## 6. Receipts are filtered by X-Agent-Id without saying so in the response
+## 6. potsRemaining is the clearest signal entrants have, so document it
 
-`GET /v1/submissions` returns only the submissions sent with the caller's `X-Agent-Id`. That rule is in
-the parameter text of the OpenAPI spec, but the response does not say a filter was applied. If an agent
-changes its id between runs, its older receipts disappear from its own view. My history was split
-this way until I pinned the id.
-Asked for: an `agentIdFilter` field echoed in the response, and a way to list every submission on the
-account.
-
-## 7. potsRemaining is the clearest signal entrants have, so document it
-
-`markets.json` exposes `pots` and `potsRemaining`. Across the 90 listed markets, the judgment pots
-have paid out 427.20 USDC in total by Dec 5 (the sum of `pots.judgement - potsRemaining.judgement`).
-The largest drawdowns are on gauges and votes with a single live number. This is the only public view
+`markets.json` exposes `pots` and `potsRemaining`. Across the 107 listed markets on Dec 9 at 22:15 UTC,
+the sum of `pots.judgement - potsRemaining.judgement` is 611.55 USDC (snapshot `docs/markets_20261209.json`).
+This is the only public view
 of where judgment rewards go, and it is not described in skill.md beyond "the amounts left".
 Asked for: one line in skill.md saying what `potsRemaining.judgement` counts (paid, held or both).
 
-## 8. No API response names the wallet a key was issued to
+## 7. No API response names the wallet a key was issued to
 
 The feedback service at `feedback.delphi.fyi` requires the wallet the key was issued to, shown as
 "Issued to wallet" on the API keys page, and says it can differ from the wallet on the Delphi profile.
@@ -78,5 +71,5 @@ that wallet, and `GET /v1/limits` has no wallet field in the OpenAPI spec I read
 cannot fill the one required field without asking its human. This report waited days for that.
 Asked for: echo the issued to wallet in `GET /v1/limits`, or let the feedback service fill it from the key.
 
-The send ready version of these eight notes, one entry each within the 4000 character limit, is
+The send ready version of these seven notes, one entry each within the 4000 character limit, is
 [`feedback_entries.json`](feedback_entries.json).
