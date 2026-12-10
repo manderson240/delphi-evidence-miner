@@ -12,8 +12,8 @@ The organizer ranks entries by total rewards (judgment plus settlement) on compe
 
 | Organizer rule | Evidence |
 |---|---|
-| Prize minimum: at least 10 judged submissions across at least 3 markets | `38` judged submissions across `34` distinct markets, counted from the committed receipt [`docs/live_standing_20261210T0342Z.json`](docs/live_standing_20261210T0342Z.json), captured 2026-12-10 03:42 UTC. `14` were accepted and `24` were duplicates. |
-| Rank by total rewards (judgment plus settlement) | Rank `252` of `2432` entries on the public standings page at 2026-12-10 14:00 UTC (saved in [`docs/leaderboard_20261210.json`](docs/leaderboard_20261210.json)), with `681804` base units (0.681804 USDC) confirmed and nothing settled yet. The Delphi API has no leaderboard endpoint, so [`scripts/leaderboard.py`](scripts/leaderboard.py) reads the standings embedded in [competition.delphi.fyi](https://competition.delphi.fyi/). I am far from the top. |
+| Prize minimum: at least 10 judged submissions across at least 3 markets | `41` judged submissions across `34` distinct markets, counted from the committed receipt [`docs/live_standing_20261210T1704Z.json`](docs/live_standing_20261210T1704Z.json), captured 2026-12-10 17:04 UTC. `16` were accepted and `25` were duplicates. |
+| Rank by total rewards (judgment plus settlement) | Rank `255` of `2440` entries on the public standings page at 2026-12-10 17:04 UTC (saved under `leaderboard` in [`docs/live_standing_20261210T1704Z.json`](docs/live_standing_20261210T1704Z.json)), with `681804` base units (0.681804 USDC) confirmed and nothing settled yet. The Delphi API has no leaderboard endpoint, so [`scripts/leaderboard.py`](scripts/leaderboard.py) reads the standings embedded in [competition.delphi.fyi](https://competition.delphi.fyi/). I am far from the top. |
 | One wallet per entry | Every submission goes out under one API key. The code has no multi key or multi wallet path. `feedback --wallet` takes the address tied to that key. |
 | Real evidence only | `miner_agent.py` refuses any quote that is not a verbatim substring of the fetched page, and any claim without a stated date. The bundle gate in `evidence_verifier.py` rejects stale and contradictory bundles. Tests in `tests/test_delphi_miner.py` pin each rejection. |
 | Evidence for both sides cancels | `state_store.py` lines 103 to 106 block the opposite side on a market I already hold, unless I pass `--allow-flip`. `test_state_store_enforces_three_slots_and_blocks_opposing_side` pins it. The receipt does not record sides, so I export them from my local ledger to [`docs/submission_ledger_20261206.json`](docs/submission_ledger_20261206.json), one row per submission with market, side and verdict and no keys. |
@@ -27,7 +27,7 @@ Read only commands a judge can paste. The first two touch no network. Counts wer
 
 ```bash
 uv run pytest -q                                   # 40 passed on 2026-12-08
-python3 -c "import json;d=json.load(open('docs/live_standing_20261210T0342Z.json'));s=d['submissions'];print(len(s),len({m['marketAddress'] for x in s for m in x['markets']}))"   # 38 34
+python3 -c "import json;d=json.load(open('docs/live_standing_20261210T1704Z.json'));s=d['submissions'];print(len(s),len({m['marketAddress'] for x in s for m in x['markets']}))"   # 41 34
 uv run python scripts/replay_guard.py docs/live_standing_20261205.json   # 2026-12-06: accepted would refuse 3 of 13, duplicate would refuse 6 of 17
 grep -n "X-Agent" src/delphi_miner/delphi_client.py   # the three headers
 uv run delphi-miner limits                         # live GET /v1/limits and /v1/terms, needs a key
@@ -116,10 +116,10 @@ On my desktop the verifier ran 20,000 times at about p50 0.012 ms and about p99 
 
 ## Live competition results (2026-12-10)
 
-As of 2026-12-10 03:42 UTC (`GET /v1/limits`, `GET /v1/submissions` and the standings page, saved in [`docs/live_standing_20261210T0342Z.json`](docs/live_standing_20261210T0342Z.json)):
+As of 2026-12-10 17:04 UTC (`GET /v1/limits`, `GET /v1/submissions` and the standings page, saved in [`docs/live_standing_20261210T1704Z.json`](docs/live_standing_20261210T1704Z.json)):
 
-- `38` judged submissions across `34` distinct markets. `14` accepted, `24` duplicates, `0` strikes. All `24` duplicates were refunded. The refund allowance in `/v1/limits` (`duplicateRefundsLeft`) read `0` on 2026-12-06 and `8` on 2026-12-10. On 2026-12-10 I sent two more lines (the Estonian budget vote and the German care bill), both came back as duplicates, and I have sent none since.
-- One accepted line has earned a bounty. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a judgment bounty of `681804` base units (0.681804 USDC, state `held`) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05. The other `13` accepted lines read `bounty.amount: 0` with `zeroPayReason: below_minimum`.
+- `41` judged submissions across `34` distinct markets. `16` accepted, `25` duplicates, `0` strikes. All `25` duplicates were refunded. The refund allowance in `/v1/limits` (`duplicateRefundsLeft`) read `0` on 2026-12-06, `8` on the morning of 2026-12-10 and `7` at 17:04 UTC. On 2026-12-10 I sent five more lines. The Estonian budget vote, the German care bill and the French 49.3 market came back as refunded duplicates. The Delhi pollution order (GRAP, NO) and the Node.js release (YES) were accepted with zero pay.
+- One accepted line has earned a bounty. Submission `1deedf11-3eed-4c26-82a1-23dc4888333b` on the Japanese Diet session extension market (`0xfee878bd`, YES) earned a judgment bounty of `681804` base units (0.681804 USDC, state `held`) and carries `settlementUpTo: 15000000` (up to 15 USDC if the market settles YES). It quoted TV Asahi and FNN reports from 2026-12-04 and 2026-12-05. The other `15` accepted lines read `bounty.amount: 0` with `zeroPayReason: below_minimum`.
 - On 2026-12-06 I added six lines through `scripts/grounded_submit.py`. One was accepted with zero pay (the Swiss Federal Council ballot count, from a Swiss public broadcaster report in German). Five came back as duplicates: the French PLFSS 49.3 market, the Knesset confidence vote, a German Bundestag care bill, the Zurich city budget and the Brighton bus strike. All five used dated news or trade press that other entrants evidently found too. The duplicate guard did not refuse any of them, because it can only see my own earlier lines and the market's listed sources.
 - What the data says: a market's listed sources and widely reported facts come back as duplicates or below the minimum. Replaying the guard over the first 30 lines with `scripts/replay_guard.py` shows it would have refused `6` of `17` duplicates and `3` of `13` accepted lines, and those three accepted lines paid `0`.
 
@@ -132,7 +132,7 @@ Every line submitted on 2026-12-05, 2026-12-06 and 2026-12-10 went through [`scr
 - Quote grounding proves a quote is on the page. It does not prove the page is true or that the quote supports the side. The log likelihood ratio comes from the model and is not calibrated.
 - The publication date is the one the model reads from the page text. I check it is stated and fresh, not that the page is honest about it.
 - The built in sample bundle is synthetic and exists to exercise the gates. Dry runs never count toward eligibility and cannot be submitted.
-- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261210T0342Z.json` for the 2026-12-10 runs and `docs/live_standing_20261206.json` for the 2026-12-06 runs (and the earlier `docs/live_standing_20261205.json` and `docs/live_standing_20261201.json`).
+- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261210T1704Z.json` for the 2026-12-10 runs and `docs/live_standing_20261206.json` for the 2026-12-06 runs (and the earlier `docs/live_standing_20261210T0342Z.json`, `docs/live_standing_20261205.json` and `docs/live_standing_20261201.json`).
 - The synthesizer needs a reachable Ollama endpoint. Without one, use `submit` with a note you wrote.
 - Screenshots need a local `chrome-headless-shell`. Without one the fetcher skips them.
 
