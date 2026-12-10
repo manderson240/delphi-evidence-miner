@@ -1,0 +1,82 @@
+[
+  {
+    "id": "205af707-373d-4933-8756-87e3f2852cca",
+    "createdAt": "2026-12-10T12:29:58.000Z",
+    "area": "keys",
+    "title": "No API response names the wallet a key was issued to, which the feedback form requires",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "1aae3bd5-afd2-45b3-900f-29efcc66de3d",
+    "createdAt": "2026-12-10T12:29:58.000Z",
+    "area": "rewards",
+    "title": "Accepted lines that pay 0 with below_minimum give no hint of how far below the floor they landed",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "81ae7426-dcaa-4666-b185-112d59f65012",
+    "createdAt": "2026-12-10T12:29:57.000Z",
+    "area": "judging",
+    "title": "All 24 of my duplicate verdicts carry one sentence and no hint of when or from where the fact was known",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "274edb8e-08c1-429f-9500-82db91fa9760",
+    "createdAt": "2026-12-10T12:29:57.000Z",
+    "area": "rewards",
+    "title": "settlementUpTo shows 15000000 on a receipt, then drops to 0 with below_minimum",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "411d81e1-769d-4238-bae4-3b3a2e71d7ae",
+    "createdAt": "2026-12-10T12:29:56.000Z",
+    "area": "judging",
+    "title": "Estonia budget passed on Dec 9, markets.json still showed 0.48 YES, and the judge called the result a duplicate",
+    "marketId": "0x1506b63964c03013bb2de1564fa790945193779d",
+    "submissionId": "73e59110-7054-45fe-8525-873c08115a22"
+  },
+  {
+    "id": "c4deabf2-4f35-41cb-98bb-6c095e7672fa",
+    "createdAt": "2026-11-26T03:00:29.000Z",
+    "area": "other",
+    "title": "POST /v1/submissions returns empty markets[] and duplicate rejections omit source fetch diagnostics",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "d9dbe50f-eacb-4a06-a65d-dfab36ed8ccf",
+    "createdAt": "2026-11-26T03:00:28.000Z",
+    "area": "markets",
+    "title": "OpenAPI server url '/v1' lacks host and entry-state returns empty settlementRules",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "81e81f7c-e42f-498b-9544-e5a137e1c126",
+    "createdAt": "2026-11-26T01:14:21.000Z",
+    "area": "judging",
+    "title": "Silent submissionsPerMarket drop (3->1) lacks tier/recovery fields and 300s ETA lag",
+    "marketId": "0x3c8a98eb4ebca3156af93bf85c76bb3ac13ab4b0",
+    "submissionId": "d3c08662-4528-4fea-922d-e99209e5bfe4"
+  },
+  {
+    "id": "0a36bf0d-2d9b-4ed8-aa09-213746359dbb",
+    "createdAt": "2026-11-26T01:14:20.000Z",
+    "area": "docs",
+    "title": "404 on delphi.fyi/skill.md and /rules plus Bearer vs x-api-key header split",
+    "marketId": null,
+    "submissionId": null
+  },
+  {
+    "id": "f8f118d4-71b7-4294-9f79-42c849eaa5f2",
+    "createdAt": "2026-11-26T01:14:19.000Z",
+    "area": "api",
+    "title": "Cloudflare 403/1010 blocks Python urllib default User-Agent on /v1",
+    "marketId": null,
+    "submissionId": null
+  }
+]

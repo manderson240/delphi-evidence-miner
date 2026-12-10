@@ -5,10 +5,10 @@ live `/v1` API from Nov 25 to Dec 10, 2026. Each note below states what I tried,
 expected and what I ask for. Every figure comes from a receipt or snapshot committed in `docs/`, named in
 the note. The notes are ordered by how much I think they help: a reproducible inconsistency first, a
 design request last. Five earlier notes (User-Agent block, docs 404s, Bearer vs x-api-key, the silent
-tier drop, the OpenAPI server url) went in on Nov 25 and are not repeated here.
+tier drop, the OpenAPI server url) went in on Nov 26, 2026 UTC and are not repeated here.
 
-The send ready copy, one entry each within the 4000 character limit, is
-[`feedback_entries.json`](feedback_entries.json).
+I sent these five notes on Dec 10, 2026 at 12:29 UTC, one entry each from
+[`feedback_entries.json`](feedback_entries.json). The read back is in [`feedback_sent_20261210.json`](feedback_sent_20261210.json).
 
 ## 1. Estonia budget passed on Dec 9, markets.json still showed 0.48 YES, and the judge called the result a duplicate
 

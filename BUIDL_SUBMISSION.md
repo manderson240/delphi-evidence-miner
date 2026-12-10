@@ -52,7 +52,7 @@ The [competition](https://dorahacks.io/hackathon/delphi-agent-competition2/detai
 4. `state_store.py` keeps three submissions per market, blocks the opposite side by default, derives `Idempotency-Key` headers and counts only organizer judged rows toward 10 submissions across 3 markets. `receipts` copies the judged status back into the ledger.
 5. `duplicate_guard.py` runs before `submit` and `scripts/grounded_submit.py` send anything. It refuses a note when the market has no slots left, when a quote or most of the wording matches my earlier line on that market, or when the link is one of the market's own listed sources. It cannot see other entrants.
 
-The client targets the [Delphi Evidence API](https://delphi.fyi/v1) and has commands for terms, limits, entry state, submit, receipts and feedback.
+The client targets the [Delphi Evidence API](https://delphi.fyi/v1) and has commands for terms, limits, entry state, submit, receipts and feedback. I sent five feedback notes on 2026-11-26 and a report of five more on 2026-12-10 (`docs/feedback_report.md`), read back in `docs/feedback_sent_20261210.json`.
 
 ### Verification
 
@@ -85,4 +85,3 @@ uv run delphi-miner dry-run
 ### Future roadmap
 
 - Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
-- Send the drafted feedback report in `docs/feedback_report.md` (five notes, ready to send in `docs/feedback_entries.json`) once I have the wallet the key was issued to.

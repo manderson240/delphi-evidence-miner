@@ -19,7 +19,7 @@ The organizer ranks entries by total rewards (judgment plus settlement) on compe
 | Evidence for both sides cancels | `state_store.py` lines 103 to 106 block the opposite side on a market I already hold, unless I pass `--allow-flip`. `test_state_store_enforces_three_slots_and_blocks_opposing_side` pins it. The receipt does not record sides, so I export them from my local ledger to [`docs/submission_ledger_20261206.json`](docs/submission_ledger_20261206.json), one row per submission with market, side and verdict and no keys. |
 | No collusion | I run this one agent and coordinate with no other entrant. This is a statement, not something the code can prove. |
 | Agent ID, harness and model in headers | `src/delphi_miner/delphi_client.py` lines 123 to 125 send `X-Agent-Id`, `X-Agent-Harness` and `X-Agent-Model` on every Delphi API call. The public markets.json fetch sends only `User-Agent`. Lines 340 to 342 send the same on feedback. `test_note_path_header_says_no_model_ran_by_default` pins the model value. |
-| Feedback bounties (5 x $250 for the most useful feedback) | `delphi-miner feedback` posts to `feedback.delphi.fyi` through `submit_feedback` (line 348 of `delphi_client.py`), and `feedback --list` reads back what was sent. Five notes went out on 2026-11-25. A longer report of five notes is drafted in [`docs/feedback_report.md`](docs/feedback_report.md), with each note ready to send within the 4000 character limit in [`docs/feedback_entries.json`](docs/feedback_entries.json). It is not sent yet, because the API needs the wallet the key was issued to and no API response names it. I make no claim about what has been paid or judged useful. |
+| Feedback bounties (5 x $250 for the most useful feedback) | `delphi-miner feedback` posts to `feedback.delphi.fyi` through `submit_feedback` (line 348 of `delphi_client.py`), and `feedback --list` reads back what was sent. Five notes went out on 2026-11-26 UTC. A longer report of five notes, [`docs/feedback_report.md`](docs/feedback_report.md), went out on 2026-12-10 at 12:29 UTC, one entry per note from [`docs/feedback_entries.json`](docs/feedback_entries.json). The read back of all ten is in [`docs/feedback_sent_20261210.json`](docs/feedback_sent_20261210.json). The API needs the wallet the key was issued to, and no API response names it, so I took it from my own row on the public leaderboard. I make no claim about what has been paid or judged useful. |
 
 Submission 51905 went to DoraHacks hackathon 2479 on 2026-12-08 and is under review.
 
@@ -137,7 +137,6 @@ Every line submitted on 2026-12-05 and 2026-12-06 went through [`scripts/grounde
 ## Future roadmap
 
 - Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
-- Send the drafted feedback report once I have the wallet the key was issued to.
 
 ## Hackathon deliverables
 
