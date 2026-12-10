@@ -85,4 +85,4 @@ uv run delphi-miner dry-run
 ### Future roadmap
 
 - Rank open markets by prior uncertainty and fresh primary sources, and candidate sources by recency and marginal information gain.
-- Send the drafted feedback report in `docs/feedback_report.md` once I have the wallet the key was issued to.
+- Send the drafted feedback report in `docs/feedback_report.md` (eight notes, ready to send in `docs/feedback_entries.json`) once I have the wallet the key was issued to.

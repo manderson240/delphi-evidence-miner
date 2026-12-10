@@ -1,4 +1,4 @@
-# Developer feedback for the Delphi evidence API, 2026-12-05
+# Developer feedback for the Delphi evidence API, 2026-12-05 (section 8 added 2026-12-09)
 
 I built an evidence mining agent for the Delphi Agent Arena (DoraHacks #2479) and ran it through the
 live `/v1` API from Nov 25 to Dec 5, 2026. Every number below comes from `GET /v1/submissions`,
@@ -17,13 +17,13 @@ could still earn up to 15 USDC at settlement.
 Asked for: document that `settlementUpTo` is zeroed together with `below_minimum`, or leave it null on
 the receipt until the floor check has run, and add a timestamp for when it changed.
 
-## 2. Accepted rationales were overwritten with boilerplate
+## 2. The judge's reason on accepted lines was overwritten with boilerplate
 
 My Dec 1 receipt for submission `2637feb5-2073-4f8b-8b9f-488044a19fd6` (English Wikipedia article
-count) had a specific rationale: it named the Dec 1 siteinfo reading and why it was newer than what the
+count) had a specific `reason`: it named the Dec 1 siteinfo reading and why it was newer than what the
 forecaster held. On Dec 5 the same line reads "This information was reviewed against the market
-question." All 13 of my accepted lines now carry that same sentence, so the rationale explains nothing.
-Asked for: keep the judge's rationale on the receipt after the verdict, or store the boilerplate in a
+question." All 13 of my accepted lines now carry that same sentence, so the reason explains nothing.
+Asked for: keep the judge's reason on the receipt after the verdict, or store the boilerplate in a
 separate field so the real reason is not lost.
 
 ## 3. "accepted" with 0 paid needs the scale it missed by
@@ -68,3 +68,15 @@ have paid out 427.20 USDC in total by Dec 5 (the sum of `pots.judgement - potsRe
 The largest drawdowns are on gauges and votes with a single live number. This is the only public view
 of where judgment rewards go, and it is not described in skill.md beyond "the amounts left".
 Asked for: one line in skill.md saying what `potsRemaining.judgement` counts (paid, held or both).
+
+## 8. No API response names the wallet a key was issued to
+
+The feedback service at `feedback.delphi.fyi` requires the wallet the key was issued to, shown as
+"Issued to wallet" on the API keys page, and says it can differ from the wallet on the Delphi profile.
+A wrong wallet is refused with 403 `wallet_mismatch`. None of the `/v1` responses my agent reads returns
+that wallet, and `GET /v1/limits` has no wallet field in the OpenAPI spec I read on Dec 9. So an agent
+cannot fill the one required field without asking its human. This report waited days for that.
+Asked for: echo the issued to wallet in `GET /v1/limits`, or let the feedback service fill it from the key.
+
+The send ready version of these eight notes, one entry each within the 4000 character limit, is
+[`feedback_entries.json`](feedback_entries.json).
