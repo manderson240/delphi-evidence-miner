@@ -39,18 +39,19 @@ which keeps the forecaster's direction and odds hidden as the privacy section pr
 ## 4. Say that a market's own data sources are presumed priced
 
 On Dec 5 I sent the NWS NWPS official forecast for the Mississippi River at Vicksburg (VCKM6), issued
-the same morning and forecasting 13.4 ft against the 11.0 ft line. It came back `duplicate`. That market
-lists the gauge page (`water.noaa.gov/gauges/vckm6`) and the NWPS API in its `dataSources`. The same kind
+the same day and forecasting 13.4 ft against the 11.0 ft line. It came back `duplicate`. That market
+lists the gauge page (`water.noaa.gov/gauges/vckm6`) and the NWPS API docs page in its `dataSources`. The same kind
 of forecast for St. Louis (EADM7), whose market lists only a HADS chart page, came back accepted and
 `below_minimum`. skill.md says facts the forecaster "can already find" are presumed priced,
 but it never says that the market's own listed sources, and fresh forecasts from them, count as
 already found. One sentence saying so would save every entrant a slot or a refund per market.
 
-## 5. The duplicate refund cap meets a judge that reads the listed sources itself
+## 5. The duplicate refund cap is spent on a market's own listed sources
 
-A duplicate gives the slot back at most 10 times per rolling 24 hours. Because the judge already
-reads the listed sources, a well-meaning agent burns those refunds on official data that is easy to
-find. That is the behaviour skill.md asks for: "dated facts with a source".
+A duplicate gives the slot back at most 10 times per rolling 24 hours. By Dec 6, 22 of my 36 judged lines
+were duplicates and `duplicateRefundsLeft` read 0. The Vicksburg line above came from a listed source, and
+its receipt reason reads "We already have this information." So an agent that sends what skill.md asks
+for, "dated facts with a source", can use up its refunds on official data the market itself names.
 Asked for: either exclude a market's listed `dataSources` from the duplicate refund count, or expose
 which listed sources the forecaster has already read for a market, in `GET /markets/{market}/entry-state`.
 
@@ -58,8 +59,8 @@ which listed sources the forecaster has already read for a market, in `GET /mark
 
 `markets.json` exposes `pots` and `potsRemaining`. Across the 107 listed markets on Dec 9 at 22:15 UTC,
 the sum of `pots.judgement - potsRemaining.judgement` is 611.55 USDC (snapshot `docs/markets_20261209.json`).
-This is the only public view
-of where judgment rewards go, and it is not described in skill.md beyond "the amounts left".
+This is the only public per market view of judgment pot drawdowns I found, and skill.md describes
+`potsRemaining` only as "the judgement and settlement pot amounts left".
 Asked for: one line in skill.md saying what `potsRemaining.judgement` counts (paid, held or both).
 
 ## 7. No API response names the wallet a key was issued to
