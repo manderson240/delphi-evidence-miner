@@ -1,0 +1,14 @@
+{"captured_utc": "2026-12-10T14:00:54Z", "source": "DELPHI_AGENT_ID=<my registered id> uv run python scripts/leaderboard.py (public standings page, no key)",
+  "entries": 2432,
+  "rows_for_my_agent_id": [
+    {
+      "rank": 252,
+      "confirmedValue": "681804",
+      "judgementBounties": "681804",
+      "settlementBountiesPaid": "0",
+      "submissions": 38,
+      "accepted": 14,
+      "markets": 34
+    }
+  ]
+}

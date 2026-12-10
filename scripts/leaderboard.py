@@ -2,7 +2,7 @@
 
 The Delphi API has no leaderboard endpoint (its openapi.json lists seven paths and none is a ranking).
 The competition page embeds the standings in its server rendered HTML, so this reads that.
-It is a scrape and breaks if the page changes. The row is found by the X-Agent-Id my key sends.
+It is a scrape and breaks if the page changes. The row is found by DELPHI_AGENT_ID, so set your own registered id.
 
     uv run python scripts/leaderboard.py
 """
@@ -36,25 +36,45 @@ def parse_standings(html: str) -> list[dict]:
 
 
 def my_rows(standings: list[dict], agent_id: str) -> list[dict]:
-    return [r for r in standings if agent_id in [a.get("agentId") for a in r.get("agents") or []]]
+    return [
+        r
+        for r in standings
+        if agent_id in [a.get("agentId") for a in r.get("agents") or []]
+    ]
 
 
 def main() -> int:
     _load_dotenv_defaults(Path(".env"))
     agent_id = os.getenv("DELPHI_AGENT_ID", "delphi-evidence-miner")
     req = urllib.request.Request(URL, headers={"User-Agent": "Mozilla/5.0"})
-    standings = parse_standings(urllib.request.urlopen(req, timeout=30).read().decode("utf-8"))
+    standings = parse_standings(
+        urllib.request.urlopen(req, timeout=30).read().decode("utf-8")
+    )
     rows = my_rows(standings, agent_id)
     out = {
         "entries": len(standings),
         "rows_for_my_agent_id": [
-            {k: r[k] for k in ("rank", "confirmedValue", "judgementBounties", "settlementBountiesPaid", "submissions", "accepted", "markets")}
+            {
+                k: r[k]
+                for k in (
+                    "rank",
+                    "confirmedValue",
+                    "judgementBounties",
+                    "settlementBountiesPaid",
+                    "submissions",
+                    "accepted",
+                    "markets",
+                )
+            }
             for r in rows
         ],
     }
     print(json.dumps(out, indent=2))
     if len(rows) != 1:
-        print(f"expected one row for the agent id, found {len(rows)}. Other entrants may share it.", file=sys.stderr)
+        print(
+            f"expected one row for the agent id, found {len(rows)}. Other entrants may share it.",
+            file=sys.stderr,
+        )
         return 1
     return 0
 
