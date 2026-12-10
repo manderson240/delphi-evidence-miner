@@ -80,7 +80,7 @@ uv run delphi-miner dry-run
 - The publication date and log likelihood ratio come from the model and are checked for presence and consistency, not for honesty.
 - The sample bundle is synthetic and cannot be submitted.
 - The duplicate guard sees only my own earlier lines and a market's listed sources, and five of the six lines it passed on 2026-12-06 were still duplicates. `live` does not call it.
-- The tests mock the Delphi API. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261206.json`.
+- The tests mock the Delphi API. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261206.json` for the 2026-12-06 runs and `docs/live_standing_20261210T0342Z.json` for the 2026-12-10 runs.
 
 ### Future roadmap
 

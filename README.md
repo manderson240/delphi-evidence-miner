@@ -132,7 +132,7 @@ Every line submitted on 2026-12-05, 2026-12-06 and 2026-12-10 went through [`scr
 - Quote grounding proves a quote is on the page. It does not prove the page is true or that the quote supports the side. The log likelihood ratio comes from the model and is not calibrated.
 - The publication date is the one the model reads from the page text. I check it is stated and fresh, not that the page is honest about it.
 - The built in sample bundle is synthetic and exists to exercise the gates. Dry runs never count toward eligibility and cannot be submitted.
-- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261206.json` (and the earlier `docs/live_standing_20261205.json` and `docs/live_standing_20261201.json`).
+- The tests mock the Delphi API and make no real call. The live standings above come from my own runs against the real API, saved in `docs/live_standing_20261210T0342Z.json` for the 2026-12-10 runs and `docs/live_standing_20261206.json` for the 2026-12-06 runs (and the earlier `docs/live_standing_20261205.json` and `docs/live_standing_20261201.json`).
 - The synthesizer needs a reachable Ollama endpoint. Without one, use `submit` with a note you wrote.
 - Screenshots need a local `chrome-headless-shell`. Without one the fetcher skips them.
 
